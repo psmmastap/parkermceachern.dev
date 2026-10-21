@@ -29,7 +29,7 @@ Personal website of **Parker McEachern** — cybersecurity-focused CS student at
 - **Terminal/console aesthetic**: monospace throughout, prompt kickers (`parker@parkermceachern.dev:~$`), shell-style nav verbs (`cd`, `cat`, `ls`, `ping`), `# section` comment headings.
 - **Minimal gradient**: the blue→purple gradient (`--grad` in style.css) exists ONLY in the hero avatar ring. Everything else is solid muted slate/blue. All glows removed.
 - Avatar: circular, gradient ring, 160px hero / none in nav (removed by owner's choice). Source photo: `~/Downloads/aura_pic.jpeg`, processed crop → `public/profile.webp` (subject framed upper-right of crop).
-- Owner's resume: `~/Downloads/resume/Updated_Resume_Fall_2026.pdf` (also copied to `public/resume.pdf`). Contains real PII — fine to serve, don't redistribute elsewhere.
+- Owner's resume: `~/Downloads/resume/v2_Fall_2026.pdf` (also copied to `public/resume.pdf`). Contains real PII — fine to serve, don't redistribute elsewhere.
 
 ## Conventions / gotchas
 
