@@ -107,6 +107,7 @@ const routes = new Map(Object.entries({
   "~": "/", lab: "/lab/", experience: "/experience/", blog: "/blog/",
   resources: "/resources/", resume: "/resume/", contact: "/contact/",
   projects: "/#projects", about: "/#about", "blog/segmentation": "/blog/segmentation/",
+  "blog/rebuild": "/blog/#rebuild", "blog/memory": "/blog/#memory",
   "projects/proxmox-home-lab": "/lab/", "projects/web-application-security-lab": "/lab/#flask",
   "projects/racing-sim-rig": "/projects/racing-sim-rig/"
 }));
@@ -144,6 +145,7 @@ const shortcuts = new Map([
   ["ls blog", "blog"], ["ls resources", "resources"]
 ]);
 function run(input) {
+  completion = null;
   const line = input.trim().slice(0,120);
   cmd.value = "";
   if (!line) return;
@@ -155,7 +157,7 @@ function run(input) {
     case "help": return show(`ls · tree · cd <directory> · cd .. · cd ~
 whoami · fastfetch · cat resume.pdf · wget resume.pdf · ping me
 grep <term> · theme list · theme <name> · man parker
-history · clear · Esc to close · Tab completes directories`);
+history · clear · Tab cycles matches · Shift+Tab leaves the prompt · Esc closes`);
     case "ls": case "ls -la": {
       const children = listing.filter(k => k.startsWith(cwd() + "/"));
       return show((children.length ? children : listing.filter(k => !k.includes("/"))).join("/  ") + "/");
@@ -205,18 +207,48 @@ $("#focus").onclick = () => { openPanel(true); cmd.focus(); };
 cmd.onfocus = () => openPanel(true);
 $("#prompt").onsubmit = e => { e.preventDefault(); run(cmd.value); };
 for (const button of all("#shortcuts button")) button.onclick = () => run(button.textContent);
+const commands = [
+  "cd ", "cat resume.pdf", "ls", "ls blog", "ls resources", "ls -la",
+  "help", "history", "fastfetch", "whoami", "wget resume.pdf", "ping me",
+  "grep ", "theme ", "tree", "man parker", "clear"
+];
+function suggestions(line) {
+  if (line.startsWith("cd ")) {
+    const prefix = line.slice(3).match(/^(~\/|\/)/)?.[0] || "";
+    const local = prefix ? [] : listing.filter(k => k.startsWith(cwd() + "/"))
+      .map(k => k.slice(cwd().length + 1));
+    const paths = [...local, ...listing, "~", ".."];
+    return paths.map(path => "cd " + prefix + path).filter(path => path.startsWith(line));
+  }
+  if (line.startsWith("theme ")) {
+    return ["list", ...themes].map(name => "theme " + name).filter(item => item.startsWith(line));
+  }
+  return commands.filter(command => command.startsWith(line));
+}
+let completion = null;
+cmd.oninput = cmd.onblur = () => { completion = null; };
 cmd.onkeydown = e => {
+  if (e.ctrlKey || e.metaKey || e.altKey || e.isComposing) return;
   if (e.key === "ArrowUp" || e.key === "ArrowDown") {
+    completion = null;
     e.preventDefault();
     cursor = Math.max(0, Math.min(log.length, cursor + (e.key === "ArrowUp" ? -1 : 1)));
     cmd.value = log[cursor] || "";
   }
-  if (e.key === "Tab" && !e.shiftKey && cmd.value.startsWith("cd ")) {
-    const matches = listing.filter(k => k.startsWith(cmd.value.slice(3)) && "cd " + k !== cmd.value);
-    if (matches.length === 1) {
-      e.preventDefault();
-      cmd.value = "cd " + matches[0];
-    } else if (matches.length) show(matches.join("  "));
+  if (e.key === "Tab" && !e.shiftKey && cmd.value.trim()) {
+    e.preventDefault();
+    const matches = completion || suggestions(cmd.value.trimStart());
+    if (!matches.length) return show("No matches. Type help for commands.");
+    cmd.value = matches.shift();
+    cmd.setSelectionRange(cmd.value.length, cmd.value.length);
+    if (matches.length) {
+      matches.push(cmd.value);
+      completion = matches;
+      show(`Tab to cycle: ${[cmd.value, ...matches.slice(0, -1)].join("  ·  ")}`);
+    } else {
+      completion = null;
+      output.textContent = "";
+    }
   }
 };
 document.addEventListener("keydown", e => {

@@ -28,6 +28,7 @@
   <main id="main">
     <h1>Network segmentation</h1>
     <article>
+    <p>In my home lab, the practice machines share a virtual switch with no physical uplink. An OPNsense VM is their gateway. I use separate bridges for team machines and scoring infrastructure so a change during a competition doesn’t put both on the same network.</p>
     <p>Suppose you want to try a new service on a Linux VM without giving it access to your regular machines. Here’s a small Proxmox exercise using two disposable guests. The names and addresses below are examples, not my private configuration.</p>
     <h2>Start with the boundary</h2>
     <p>Put a test client and a service on separate virtual switches. Initially, neither guest needs the internet or a path to the host’s management network.</p>
