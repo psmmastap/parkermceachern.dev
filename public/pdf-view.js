@@ -1,16 +1,15 @@
-// Inline resume PDF viewer using pdf.js (loaded from CDN, PDF fetched same-origin).
-import * as pdfjsLib from "https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/pdf.min.mjs";
+import * as pdfjsLib from "./vendor/pdf.min.mjs";
 
 const container = document.getElementById("pdf-viewer");
 
 if (container) {
   pdfjsLib.GlobalWorkerOptions.workerSrc =
-    "https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/pdf.worker.min.mjs";
+    new URL("./vendor/pdf.worker.min.mjs", import.meta.url).href;
 
   const dpr = window.devicePixelRatio || 1;
 
   try {
-    const pdf = await pdfjsLib.getDocument("../resume.pdf").promise;
+    const pdf = await pdfjsLib.getDocument({url: "../resume.pdf", isEvalSupported: false}).promise;
     container.replaceChildren();
 
     for (let i = 1; i <= pdf.numPages; i++) {
@@ -37,7 +36,7 @@ if (container) {
     if (!container.querySelector(".pdf-fallback")) {
       const p = document.createElement("p");
       p.className = "pdf-fallback";
-      p.innerHTML = 'Something went wrong rendering the PDF. <a href="../resume.pdf">Download resume.pdf</a> instead.';
+      p.textContent = "Preview unavailable. Use the PDF links above.";
       container.appendChild(p);
     }
     console.error("PDF viewer failed:", err);

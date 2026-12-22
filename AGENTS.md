@@ -16,19 +16,20 @@ Personal website of **Parker McEachern** — cybersecurity-focused CS student at
 
 ## Page structure
 
-- `/` — hub: hero (typed name, circular avatar), about, projects, page links
+- `/` — workstation: server illustration, projects, fastfetch
+- `/lab/` — conceptual layer explorer and Flask lab. Keep the inline illustration in sync with the homepage.
+- `/projects/racing-sim-rig/` — racing and stewardship
 - `/experience/` — cyber activities + work history (from resume)
-- `/resume/` — `wget resume.pdf` CTA + inline **PDF.js** viewer (`pdf-view.js`, pinned pdfjs-dist@4.10.38 from jsdelivr, same-origin fetch of `../resume.pdf`)
-- `/blog/` — placeholder, posts will live at `/blog/<post-name>/`
+- `/resume/` — download and inline **PDF.js** viewer (`pdf-view.js`, locally hosted pdfjs-dist@4.10.38)
+- `/blog/` — lab notes, including a segmentation example
 - `/contact/` — GitHub (psmmastap), LinkedIn, email
-- `/resources/` — `ls -la`-style TOC linking to sections: Offensive/, Defensive/, omarchy/, Online_Resources/
+- `/resources/` — literal grep-style search and category filters
 - `/404.html` — terminal "command not found" page (echoes requested path)
 
 ## Design decisions (do not casually undo)
 
-- **Terminal/console aesthetic**: monospace throughout, prompt kickers (`parker@parkermceachern.dev:~$`), shell-style nav verbs (`cd`, `cat`, `ls`, `ping`), `# section` comment headings.
-- **Minimal gradient**: the blue→purple gradient (`--grad` in style.css) exists ONLY in the hero avatar ring. Everything else is solid muted slate/blue. All glows removed.
-- Avatar: circular, gradient ring, 160px hero / none in nav (removed by owner's choice). Source photo: `~/Downloads/aura_pic.jpeg`, processed crop → `public/profile.webp` (subject framed upper-right of crop).
+- Follow DESIGN.md and PRODUCT.md. Keep ordinary links alongside the fixed command menu. Never evaluate terminal input or connect the site to actual infrastructure.
+- Portrait in fastfetch: `public/profile.webp`, cropped from `~/Downloads/aura_pic.jpeg`.
 - Owner's resume: `~/Downloads/resume/v2_Fall_2026.pdf` (also copied to `public/resume.pdf`). Contains real PII — fine to serve, don't redistribute elsewhere.
 
 ## Conventions / gotchas

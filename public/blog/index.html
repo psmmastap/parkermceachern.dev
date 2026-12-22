@@ -1,43 +1,51 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Parker McEachern's blog — security writeups, home lab notes, and projects." />
-  <title>Blog | Parker McEachern</title>
-  <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
-  <link rel="stylesheet" href="../style.css" />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lab notes | Parker McEachern</title>
+  <meta name="description" content="Parker McEachern, computer science student at Tennessee Tech. Cybersecurity, Proxmox home lab and sim racing.">
+  <link rel="icon" href="../favicon.svg">
+  <link rel="stylesheet" href="../style.css">
   <script src="../script.js" defer></script>
+
 </head>
 <body>
-  <div class="scanlines" aria-hidden="true"></div>
-
-  <header class="site-header">
-    <nav aria-label="Primary">
-      <a href="../" class="logo">Parker McEachern</a>
-      <ul class="nav-links">
-        <li><a href="../experience/" aria-label="Experience"><span class="verb">cd</span> experience</a></li>
-        <li><a href="../resume/" aria-label="Resume"><span class="verb">cat</span> resume</a></li>
-        <li><a href="../blog/" aria-label="Blog"><span class="verb">ls</span> blog</a></li>
-        <li><a href="../resources/" aria-label="Resources"><span class="verb">ls</span> resources</a></li>
-        <li><a href="../contact/" aria-label="Contact"><span class="verb">ping</span> me</a></li>
-      </ul>
+  <a class="skip" href="#main">Skip to content</a>
+  <header>
+    <a class="brand" href=".././" aria-label="Parker McEachern home"><svg width="25" height="24" viewBox="0 0 25 24" aria-hidden="true"><path d="M2 4l8 8-8 8M12 20h12" stroke="currentColor" stroke-width="3" fill="none"/></svg>parker<span>@~/</span></a>
+    <button id="menu" aria-controls="navigation" aria-expanded="false">Menu</button>
+    <nav id="navigation">
+      <a href="../lab/"><em>cd</em> lab</a>
+      <a href="../experience/"><em>cd</em> experience</a>
+      <a href="../resume/"><em>cat</em> resume</a>
+      <a href="../blog/" aria-current="page"><em>ls</em> blog</a>
+      <a href="../resources/"><em>ls</em> resources</a>
+      <a href="../contact/"><em>ping</em> me</a>
     </nav>
+    <select id="theme" aria-label="Color theme"><option value="graphite">Graphite</option><option value="tokyo-night">Tokyo Night</option><option value="gruvbox">Gruvbox</option></select>
   </header>
-
-  <main>
-    <section aria-labelledby="blog-heading">
-      <p class="kicker"><span class="prompt-path">parker@parkermceachern.dev</span><span class="prompt-sep">:~$</span> ls /blog</p>
-      <h1 id="blog-heading">blog</h1>
-
-      <p class="muted">No posts yet — writeups and home lab notes coming soon.</p>
-      <div class="project-list">
-      </div>
-    </section>
+  <main id="main">
+    <h1>Lab notes</h1>
+    <a class="row" href="segmentation/"><strong>Network segmentation</strong><span>A two-network Proxmox example</span></a>
   </main>
-
-  <footer>
-    <p>&copy; <span id="year">2026</span> Parker McEachern &middot; parkermceachern.dev</p>
-  </footer>
+  <footer>© Parker McEachern · 2026 <a href="../contact/">ping me</a></footer>
+  <aside id="terminal" aria-label="Site terminal" hidden>
+    <div class="shell">
+      <button id="toggle" aria-expanded="false" aria-controls="panel"><em>&gt;_</em> Terminal</button>
+      <div id="panel" hidden>
+        <pre role="status" id="output"></pre>
+        <div id="shortcuts">
+          <button>help</button><button>ls</button><button>fastfetch</button><button>cd lab</button><button>theme list</button><button>clear</button>
+        </div>
+      </div>
+      <form id="prompt" hidden>
+        <label for="cmd">parker<span id="cwd"></span>$</label>
+        <input id="cmd" maxlength="120" placeholder="Type help for commands" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Portfolio command">
+        <button type="submit">Run</button>
+      </form>
+      <button id="focus">/ focus</button>
+    </div>
+  </aside>
 </body>
 </html>

@@ -1,45 +1,243 @@
-// Footer year.
-const yearEl = document.getElementById("year");
-if (yearEl) yearEl.textContent = new Date().getFullYear();
+const $ = selector => document.querySelector(selector);
+const all = selector => [...document.querySelectorAll(selector)];
+document.documentElement.classList.add("js");
 
-// Typing effect for the hero name (skipped for reduced motion).
-const name = "Parker McEachern";
-const typedEl = document.getElementById("typed-name");
-const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-if (typedEl) {
-  if (reducedMotion) {
-    typedEl.textContent = name;
-  } else {
-    let i = 0;
-    const type = () => {
-      typedEl.textContent = name.slice(0, i);
-      if (i < name.length) {
-        i += 1;
-        setTimeout(type, 90);
-      }
-    };
-    type();
+const theme = $("#theme");
+const themes = [...theme.options].map(option => option.value);
+function setTheme(name) {
+  if (!themes.includes(name)) return;
+  document.documentElement.dataset.theme = theme.value = name;
+  for (const button of all(".swatches button")) {
+    button.setAttribute("aria-pressed", button.dataset.theme === name);
   }
+  try { localStorage.setItem("theme", name); } catch {}
 }
+let initialTheme;
+try { initialTheme = localStorage.getItem("theme"); } catch {}
+setTheme(themes.includes(initialTheme) ? initialTheme : "graphite");
+theme.onchange = () => setTheme(theme.value);
+for (const button of all(".swatches button")) button.onclick = () => setTheme(button.dataset.theme);
+$("#menu").onclick = event => {
+  const menu = event.currentTarget;
+  menu.setAttribute("aria-expanded", menu.getAttribute("aria-expanded") !== "true");
+};
+if ($("#missing")) $("#missing").textContent = location.pathname.slice(0, 160);
+const layers = all(".lab details");
+for (const link of all(".zoom")) link.onclick = event => {
+  if (event.ctrlKey || event.metaKey || event.altKey || event.shiftKey ||
+      matchMedia("(prefers-reduced-motion: reduce)").matches ||
+      $(".figure").getBoundingClientRect().bottom < 0) return;
+  event.preventDefault();
+  $(".figure").classList.add("entering");
+  setTimeout(() => location.assign("/lab/"), 320);
+};
+window.addEventListener("pageshow", () => $(".figure")?.classList.remove("entering"));
+all(".lab .unit").reverse().forEach((unit, index) => {
+  unit.onclick = () => {
+    layers[index].open = true;
+    layers[index].scrollIntoView({block:"nearest"});
+  };
+});
+if ($("#copy")) $("#copy").onclick = async () => {
+  try {
+    await navigator.clipboard.writeText($('a[href^="mailto:"]').textContent);
+    $("#copy").textContent = "Email copied";
+  } catch {
+    $("#copy").textContent = "Select the email above to copy it manually";
+  }
+};
 
-// Simple fade-in on scroll.
-const fadeEls = document.querySelectorAll("section:not(.hero)");
-fadeEls.forEach((el) => el.classList.add("fade"));
-
-if (!reducedMotion && "IntersectionObserver" in window) {
-  const observer = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("visible");
-          observer.unobserve(entry.target);
-        }
-      });
-    },
-    { threshold: 0.1 }
-  );
-  fadeEls.forEach((el) => observer.observe(el));
-} else {
-  fadeEls.forEach((el) => el.classList.add("visible"));
+const search = $("#q");
+const rows = all("#results .row").map(link => ({
+  link, fields: [...link.children].map(node => [node, node.textContent]),
+  index: [link.parentElement.id, link.href, link.textContent].join(" ").toLowerCase()
+}));
+let group = "all";
+function filter() {
+  for (const button of all(".filters button")) {
+    button.setAttribute("aria-pressed", button.textContent === group);
+    button.classList.toggle("active", button.textContent === group);
+  }
+  for (const item of all("[data-group]")) item.hidden = group !== "all" && group !== item.dataset.group;
+  if (!search) return;
+  const term = search.value.trim().toLowerCase();
+  let count = 0;
+  for (const {link, fields, index} of rows) {
+    link.hidden = (group !== "all" && group !== link.parentElement.id) || !index.includes(term);
+    if (link.hidden) continue;
+    count++;
+    for (const [node, text] of fields) {
+      node.textContent = text;
+      const start = text.toLowerCase().indexOf(term);
+      if (!term || start < 0) continue;
+      const mark = document.createElement("mark");
+      mark.textContent = text.slice(start, start + term.length);
+      node.replaceChildren(text.slice(0, start), mark, text.slice(start + term.length));
+    }
+  }
+  for (const section of all("#results section")) section.hidden = !section.querySelector(".row:not([hidden])");
+  $("#matches").textContent = count ? `${count} matching resource${count === 1 ? "" : "s"}` : "No matches. Try another term or select all directories.";
+  const url = new URL(location.href);
+  for (const [key, value] of [["q", search.value], ["group", group === "all" ? "" : group]]) {
+    if (value) url.searchParams.set(key, value);
+    else url.searchParams.delete(key);
+  }
+  if (url.href !== location.href) history.replaceState(null, "", url);
 }
+if (search) {
+  const params = new URLSearchParams(location.search);
+  search.value = (params.get("q") || "").slice(0, 100);
+  if (all(".filters button").some(b => b.textContent === params.get("group"))) group = params.get("group");
+  search.oninput = filter;
+  search.form.onsubmit = event => {
+    event.preventDefault();
+    filter();
+    $("#results .row:not([hidden])")?.focus();
+  };
+}
+for (const button of all(".filters button")) button.onclick = () => {
+  group = button.textContent;
+  filter();
+};
+filter();
+
+// The prompt only dispatches fixed site actions. Never interpret the input as code,
+// a URL, a selector, markup, a filesystem path or a regular expression.
+const routes = new Map(Object.entries({
+  "~": "/", lab: "/lab/", experience: "/experience/", blog: "/blog/",
+  resources: "/resources/", resume: "/resume/", contact: "/contact/",
+  projects: "/#projects", about: "/#about", "blog/segmentation": "/blog/segmentation/",
+  "projects/proxmox-home-lab": "/lab/", "projects/web-application-security-lab": "/lab/#flask",
+  "projects/racing-sim-rig": "/projects/racing-sim-rig/"
+}));
+const cmd = $("#cmd"), panel = $("#panel"), output = $("#output"), toggle = $("#toggle");
+const mobile = matchMedia("(max-width:780px)");
+const log = [];
+let cursor = 0;
+function cwd() {
+  if (location.pathname === "/" && location.hash === "#projects") return "projects";
+  return location.pathname.split("/").filter(Boolean).join("/");
+}
+function updatePath() {
+  $("#cwd").textContent = ":~" + (cwd() ? "/" + cwd() : "");
+}
+updatePath();
+window.addEventListener("hashchange", updatePath);
+function openPanel(open) {
+  panel.hidden = !open;
+  toggle.setAttribute("aria-expanded", open);
+}
+function show(text) {
+  output.textContent = text;
+  openPanel(true);
+  output.scrollTop = output.scrollHeight;
+}
+function go(key) {
+  if (!routes.has(key)) return show("Unknown directory. Try ls or tree.");
+  openPanel(false);
+  location.assign(routes.get(key));
+}
+const listing = [...routes.keys()].slice(1);
+const shortcuts = new Map([
+  ["cat resume.pdf", "resume"], ["cat resume", "resume"], ["ping me", "contact"],
+  ["fastfetch", "about"], ["neofetch", "about"], ["whoami", "about"],
+  ["ls blog", "blog"], ["ls resources", "resources"]
+]);
+function run(input) {
+  const line = input.trim().slice(0,120);
+  cmd.value = "";
+  if (!line) return;
+  log.push(line);
+  if (log.length > 30) log.shift();
+  cursor = log.length;
+  if (shortcuts.has(line)) return go(shortcuts.get(line));
+  switch (line) {
+    case "help": return show(`ls · tree · cd <directory> · cd .. · cd ~
+whoami · fastfetch · cat resume.pdf · wget resume.pdf · ping me
+grep <term> · theme list · theme <name> · man parker
+history · clear · Esc to close · Tab completes directories`);
+    case "ls": case "ls -la": {
+      const children = listing.filter(k => k.startsWith(cwd() + "/"));
+      return show((children.length ? children : listing.filter(k => !k.includes("/"))).join("/  ") + "/");
+    }
+    case "tree": return show("~/\n" + listing.map(k => "  " + k + "/").join("\n"));
+    case "history": return show(log.join("\n"));
+    case "clear": output.textContent = ""; return openPanel(false);
+    case "wget resume.pdf": {
+      const link = document.createElement("a");
+      link.href = "/resume.pdf";
+      link.download = "resume.pdf";
+      link.click();
+      return;
+    }
+    case "man parker": return show("PARKER(1)\nComputer science student at Tennessee Tech.\nMaintains a Proxmox lab, mentors CyberEagles and stewards sim races.\nSee also: fastfetch, cd lab, ping me");
+    case "vim": return show("Type :q to escape.");
+    case ":q": return openPanel(false);
+    case "rm -rf /": return show("Nice try. No filesystem here.");
+  }
+  const [verb, ...args] = line.split(/\s+/);
+  const arg = args.join(" ");
+  if (verb === "sudo") return show("No sudoers on this site.");
+  if (verb === "theme") {
+    if (themes.includes(arg)) setTheme(arg);
+    return show(themes.map(t => (t === theme.value ? "* " : "  ") + t).join("\n"));
+  }
+  if (verb === "cd") {
+    if (arg === "..") return go(cwd().split("/").slice(0,-1).join("/") || "~");
+    const key = arg.replace(/^~?\//, "").replace(/\/$/, "") || "~";
+    return go(routes.has(key) ? key : `${cwd()}/${key}`);
+  }
+  if (verb === "grep") {
+    const q = arg.slice(0,100);
+    if (!search) return location.assign("/resources/?" + new URLSearchParams({q}));
+    search.value = q;
+    group = "all";
+    filter();
+    openPanel(false);
+    search.focus();
+    return;
+  }
+  show("Command not found. Type help for available commands.");
+}
+$("#terminal").hidden = $("#prompt").hidden = false;
+toggle.onclick = () => openPanel(panel.hidden);
+$("#focus").onclick = () => { openPanel(true); cmd.focus(); };
+cmd.onfocus = () => openPanel(true);
+$("#prompt").onsubmit = e => { e.preventDefault(); run(cmd.value); };
+for (const button of all("#shortcuts button")) button.onclick = () => run(button.textContent);
+cmd.onkeydown = e => {
+  if (e.key === "ArrowUp" || e.key === "ArrowDown") {
+    e.preventDefault();
+    cursor = Math.max(0, Math.min(log.length, cursor + (e.key === "ArrowUp" ? -1 : 1)));
+    cmd.value = log[cursor] || "";
+  }
+  if (e.key === "Tab" && !e.shiftKey && cmd.value.startsWith("cd ")) {
+    const matches = listing.filter(k => k.startsWith(cmd.value.slice(3)) && "cd " + k !== cmd.value);
+    if (matches.length === 1) {
+      e.preventDefault();
+      cmd.value = "cd " + matches[0];
+    } else if (matches.length) show(matches.join("  "));
+  }
+};
+document.addEventListener("keydown", e => {
+  if (e.altKey || e.ctrlKey || e.metaKey || e.isComposing) return;
+  if (e.key === "Escape") {
+    if (search && e.target === search) {
+      search.value = "";
+      filter();
+    } else {
+      openPanel(false);
+      if (mobile.matches && $("#terminal").contains(e.target)) toggle.focus();
+      else if (e.target === cmd) cmd.blur();
+      $("#menu").setAttribute("aria-expanded", "false");
+    }
+  }
+  if (e.key === "/" && !e.target.matches("input,select,textarea")) {
+    e.preventDefault();
+    if (!search) openPanel(true);
+    (search || cmd).focus();
+  }
+});
+document.addEventListener("pointerdown", e => {
+  if (!$("#terminal").contains(e.target)) openPanel(false);
+});

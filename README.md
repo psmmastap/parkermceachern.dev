@@ -7,21 +7,23 @@ Live at **https://parkermceachern.dev**. Plain HTML/CSS/JS, no build step, hoste
 
 | Path | Contents |
 |---|---|
-| `/` | Hero (typed name, avatar), about, projects, links to all pages |
+| `/` | Interactive server drawing, projects and fastfetch |
+| `/lab/` | Conceptual Proxmox layers and Flask lab |
+| `/projects/racing-sim-rig/` | Simulator and stewardship |
 | `/experience/` | Cybersecurity activities + work history |
 | `/resume/` | Inline PDF.js resume viewer + `wget resume.pdf` download |
-| `/blog/` | Blog placeholder — posts will live at `/blog/<post-name>/` |
+| `/blog/` | Lab notes including `/blog/segmentation/` |
 | `/contact/` | GitHub, LinkedIn, email |
-| `/resources/` | Security/learning resources with an `ls`-style table of contents |
+| `/resources/` | Searchable resource directory with literal grep-style filtering |
 | any 404 | Terminal-style "command not found" page |
 
 ## Structure
 
 - `public/` — everything served as static assets (the site root)
   - `index.html`, `experience/`, `resume/`, `blog/`, `contact/`, `resources/`, `404.html`
-  - `style.css` — terminal theme, monospace, dark navy (gradient only in the avatar ring)
-  - `script.js` — typing effect (home only), footer year, scroll fade
-  - `pdf-view.js` — PDF.js resume viewer (pinned CDN build, only loaded on `/resume/`)
+  - `style.css` — Graphite, Tokyo Night, Gruvbox
+  - `script.js` — navigation, command dispatcher, themes and filters
+  - `pdf-view.js` — local PDF.js 4.10.38 from `vendor/`, only loaded on `/resume/`
   - `resume.pdf`, `profile.webp`, `favicon.svg`, `robots.txt`
 - `worker.js` — redirects `www.parkermceachern.dev` → `parkermceachern.dev`, otherwise serves assets
 - `wrangler.jsonc` — Worker config: custom domains, `public/` assets root, 404 handling

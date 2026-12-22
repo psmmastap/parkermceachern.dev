@@ -1,109 +1,176 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Parker McEachern — cybersecurity-focused computer science student. Network+ certified, red team focus, Proxmox home lab." />
-  <title>Parker McEachern | parkermceachern.dev</title>
-  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
-  <link rel="stylesheet" href="style.css" />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Home | Parker McEachern</title>
+  <meta name="description" content="Parker McEachern, computer science student at Tennessee Tech. Cybersecurity, Proxmox home lab and sim racing.">
+  <link rel="icon" href="favicon.svg">
+  <link rel="stylesheet" href="style.css">
   <script src="script.js" defer></script>
+
 </head>
 <body>
-  <div class="scanlines" aria-hidden="true"></div>
-
-  <header class="site-header">
-    <nav aria-label="Primary">
-      <a href="./" class="logo">Parker McEachern</a>
-      <ul class="nav-links">
-        <li><a href="experience/" aria-label="Experience"><span class="verb">cd</span> experience</a></li>
-        <li><a href="resume/" aria-label="Resume"><span class="verb">cat</span> resume</a></li>
-        <li><a href="blog/" aria-label="Blog"><span class="verb">ls</span> blog</a></li>
-        <li><a href="resources/" aria-label="Resources"><span class="verb">ls</span> resources</a></li>
-        <li><a href="contact/" aria-label="Contact"><span class="verb">ping</span> me</a></li>
-      </ul>
+  <a class="skip" href="#main">Skip to content</a>
+  <header>
+    <a class="brand" href="./" aria-label="Parker McEachern home"><svg width="25" height="24" viewBox="0 0 25 24" aria-hidden="true"><path d="M2 4l8 8-8 8M12 20h12" stroke="currentColor" stroke-width="3" fill="none"/></svg>parker<span>@~/</span></a>
+    <button id="menu" aria-controls="navigation" aria-expanded="false">Menu</button>
+    <nav id="navigation">
+      <a href="lab/"><em>cd</em> lab</a>
+      <a href="experience/"><em>cd</em> experience</a>
+      <a href="resume/"><em>cat</em> resume</a>
+      <a href="blog/"><em>ls</em> blog</a>
+      <a href="resources/"><em>ls</em> resources</a>
+      <a href="contact/"><em>ping</em> me</a>
     </nav>
+    <select id="theme" aria-label="Color theme"><option value="graphite">Graphite</option><option value="tokyo-night">Tokyo Night</option><option value="gruvbox">Gruvbox</option></select>
   </header>
+  <main id="main">
 
-  <main id="top">
-    <section class="hero" aria-labelledby="hero-heading">
-      <p class="kicker"><span class="prompt-path">parker@parkermceachern.dev</span><span class="prompt-sep">:~$</span> whoami</p>
-      <div class="avatar-ring">
-        <img src="profile.webp" alt="Portrait of Parker McEachern" class="hero-avatar" width="160" height="160" />
+    <section class="hero">
+      <div>
+        <h1>Parker<br>McEachern<span>.</span></h1>
+        <p>I study cybersecurity at Tennessee Tech, run a Proxmox home lab, and mentor students through CyberEagles.</p>
+        <div class="actions"><a class="primary zoom" href="lab/">Explore my lab</a><a href="resume/">View résumé</a></div>
       </div>
-      <h1 id="hero-heading"><span id="typed-name"></span><span class="cursor" aria-hidden="true"></span></h1>
-      <p class="tagline">
-        I am a sophomore at Tennessee Tech majoring in Computer Science with a
-        concentration in Cybersecurity. I am focusing on an offensive path
-        through projects and study but also reinforcing these concepts with
-        defensive knowledge.
-      </p>
+      <a class="figure zoom" href="lab/"><svg class="rack" viewBox="0 0 560 450" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Conceptual exploded view of a Proxmox server, network switch and storage">
+ <defs>
+  <pattern id="grid" width="19" height="19" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1" fill="currentColor" opacity=".26"/></pattern>
+  <pattern id="mesh" width="6" height="5" patternUnits="userSpaceOnUse"><path d="M0 1h3" stroke="currentColor" stroke-width="1.3"/></pattern>
+  <pattern id="vents" width="5" height="5" patternUnits="userSpaceOnUse"><path d="M1 0v5" stroke="currentColor" stroke-width="1.7"/></pattern>
+ </defs>
+ <rect width="560" height="450" fill="url(#grid)"/>
+ <path d="M0 10h20M10 0v20M540 10h20M550 0v20M0 440h20M10 430v20M540 440h20M550 430v20" stroke="currentColor"/>
+ <path d="M99 122v204M312 196v204M458 115v204M245 42v204" stroke="var(--gold)" stroke-dasharray="4 5"/>
+<g class="unit u0" transform="translate(95 314)" stroke="currentColor" stroke-linejoin="round" fill="var(--bg)">
+   <g transform="matrix(1 .34 1 -.54 0 0)">
+    <rect width="220" height="150" fill="var(--plate)"/>
+    <path d="M5 0v150M215 0v150M0 8h220M0 144h220" opacity=".5"/>
+    <rect x="18" y="94" width="184" height="38" fill="url(#mesh)" opacity=".55"/>
+   </g>
+   <g transform="matrix(1 -.54 0 1 220 74.8)">
+    <rect width="150" height="41"/><rect x="12" y="10" width="88" height="21" fill="url(#vents)" opacity=".52"/>
+    <path d="M0 5h150M0 36h150M125 16h13v10h-13z"/>
+   </g>
+   <g transform="matrix(1 .34 0 1 0 0)">
+    <rect width="220" height="41"/><path d="M5 0v41M215 0v41M0 4h220M0 37h220"/>
+    <circle cx="200" cy="20" r="6" stroke="var(--gold)"/><path d="M200 12v8" stroke="var(--gold)" stroke-width="2"/>
+<g transform="translate(12 10)"><rect width="26" height="21" fill="var(--plate)"/>
+     <rect x="2" y="5" width="22" height="10"/><path d="M3 18h4" stroke="var(--sage)" stroke-width="2"/></g>
+<g transform="translate(40 10)"><rect width="26" height="21" fill="var(--plate)"/>
+     <rect x="2" y="5" width="22" height="10"/><path d="M3 18h4" stroke="var(--sage)" stroke-width="2"/></g>
+<g transform="translate(68 10)"><rect width="26" height="21" fill="var(--plate)"/>
+     <rect x="2" y="5" width="22" height="10"/><path d="M3 18h4" stroke="var(--sage)" stroke-width="2"/></g>
+<g transform="translate(96 10)"><rect width="26" height="21" fill="var(--plate)"/>
+     <rect x="2" y="5" width="22" height="10"/><path d="M3 18h4" stroke="var(--sage)" stroke-width="2"/></g>
+<g transform="translate(124 10)"><rect width="26" height="21" fill="var(--plate)"/>
+     <rect x="2" y="5" width="22" height="10"/><path d="M3 18h4" stroke="var(--sage)" stroke-width="2"/></g>
+<g transform="translate(152 10)"><rect width="26" height="21" fill="var(--plate)"/>
+     <rect x="2" y="5" width="22" height="10"/><path d="M3 18h4" stroke="var(--sage)" stroke-width="2"/></g>
+</g></g>
+<g class="unit u1" transform="translate(95 207)" stroke="currentColor" stroke-linejoin="round" fill="var(--bg)">
+   <g transform="matrix(1 .34 1 -.54 0 0)">
+    <rect width="220" height="150" fill="var(--plate)"/>
+    <path d="M5 0v150M215 0v150M0 8h220M0 144h220" opacity=".5"/>
+    <rect x="18" y="94" width="184" height="38" fill="url(#mesh)" opacity=".55"/>
+   </g>
+   <g transform="matrix(1 -.54 0 1 220 74.8)">
+    <rect width="150" height="41"/><rect x="12" y="10" width="88" height="21" fill="url(#vents)" opacity=".52"/>
+    <path d="M0 5h150M0 36h150M125 16h13v10h-13z"/>
+   </g>
+   <g transform="matrix(1 .34 0 1 0 0)">
+    <rect width="220" height="41"/><path d="M5 0v41M215 0v41M0 4h220M0 37h220"/>
+    <circle cx="200" cy="20" r="6" stroke="var(--gold)"/><path d="M200 12v8" stroke="var(--gold)" stroke-width="2"/>
+<g transform="translate(12 10)"><rect width="12" height="21" fill="var(--plate)"/>
+     <rect x="2" y="5" width="8" height="10"/><path d="M3 18h4" stroke="var(--sage)" stroke-width="2"/></g>
+<g transform="translate(26 10)"><rect width="12" height="21" fill="var(--plate)"/>
+     <rect x="2" y="5" width="8" height="10"/><path d="M3 18h4" stroke="var(--sage)" stroke-width="2"/></g>
+<g transform="translate(40 10)"><rect width="12" height="21" fill="var(--plate)"/>
+     <rect x="2" y="5" width="8" height="10"/><path d="M3 18h4" stroke="var(--sage)" stroke-width="2"/></g>
+<g transform="translate(54 10)"><rect width="12" height="21" fill="var(--plate)"/>
+     <rect x="2" y="5" width="8" height="10"/><path d="M3 18h4" stroke="var(--sage)" stroke-width="2"/></g>
+<g transform="translate(68 10)"><rect width="12" height="21" fill="var(--plate)"/>
+     <rect x="2" y="5" width="8" height="10"/><path d="M3 18h4" stroke="var(--sage)" stroke-width="2"/></g>
+<g transform="translate(82 10)"><rect width="12" height="21" fill="var(--plate)"/>
+     <rect x="2" y="5" width="8" height="10"/><path d="M3 18h4" stroke="var(--sage)" stroke-width="2"/></g>
+<g transform="translate(96 10)"><rect width="12" height="21" fill="var(--plate)"/>
+     <rect x="2" y="5" width="8" height="10"/><path d="M3 18h4" stroke="var(--sage)" stroke-width="2"/></g>
+<g transform="translate(110 10)"><rect width="12" height="21" fill="var(--plate)"/>
+     <rect x="2" y="5" width="8" height="10"/><path d="M3 18h4" stroke="var(--sage)" stroke-width="2"/></g>
+<g transform="translate(124 10)"><rect width="12" height="21" fill="var(--plate)"/>
+     <rect x="2" y="5" width="8" height="10"/><path d="M3 18h4" stroke="var(--sage)" stroke-width="2"/></g>
+<g transform="translate(138 10)"><rect width="12" height="21" fill="var(--plate)"/>
+     <rect x="2" y="5" width="8" height="10"/><path d="M3 18h4" stroke="var(--sage)" stroke-width="2"/></g>
+<g transform="translate(152 10)"><rect width="12" height="21" fill="var(--plate)"/>
+     <rect x="2" y="5" width="8" height="10"/><path d="M3 18h4" stroke="var(--sage)" stroke-width="2"/></g>
+<g transform="translate(166 10)"><rect width="12" height="21" fill="var(--plate)"/>
+     <rect x="2" y="5" width="8" height="10"/><path d="M3 18h4" stroke="var(--sage)" stroke-width="2"/></g>
+</g></g>
+<g class="unit u2" transform="translate(95 116)" stroke="currentColor" stroke-linejoin="round" fill="var(--bg)">
+   <g transform="matrix(1 .34 1 -.54 0 0)">
+    <rect width="220" height="150" fill="var(--plate)"/>
+    <path d="M5 0v150M215 0v150M0 8h220M0 144h220" opacity=".5"/>
+    <rect x="18" y="94" width="184" height="38" fill="url(#mesh)" opacity=".55"/>
+   </g>
+   <g transform="matrix(1 -.54 0 1 220 74.8)">
+    <rect width="150" height="41"/><rect x="12" y="10" width="88" height="21" fill="url(#vents)" opacity=".52"/>
+    <path d="M0 5h150M0 36h150M125 16h13v10h-13z"/>
+   </g>
+   <g transform="matrix(1 .34 0 1 0 0)">
+    <rect width="220" height="41"/><path d="M5 0v41M215 0v41M0 4h220M0 37h220"/>
+    <circle cx="200" cy="20" r="6" stroke="var(--gold)"/><path d="M200 12v8" stroke="var(--gold)" stroke-width="2"/>
+<rect x="13" y="9" width="110" height="23" fill="url(#mesh)"/>
+    <path d="M136 11l17 19m-17 0l17-19" stroke="var(--gold)" stroke-width="5"/>
+    <path d="M166 16h12v3h-12zM166 24h12v3h-12z"/>
+</g></g>
+<g class="lid" transform="matrix(1 .34 -1 .54 248 51)" fill="var(--gold)">
+   <path d="M5 7h13l18 15L54 7h13L43 28l24 21H54L36 34 18 49H5l24-21z"/>
+   <text x="75" y="35" font-size="21">PROXMOX</text>
+ </g>
+ <g stroke="var(--gold)" fill="none"><path d="M393 108l54-62h99M152 234l-68-56H10M383 367l40 48h123"/>
+ <circle cx="393" cy="108" r="4"/><circle cx="152" cy="234" r="4"/><circle cx="383" cy="367" r="4"/></g>
+ <g fill="var(--gold)" font-size="14"><text x="451" y="38">Compute</text><text x="10" y="170">Network</text><text x="431" y="407">Storage</text></g></svg><span>Fig. 01 &nbsp; Proxmox home lab <b>Inspect +</b></span></a>
     </section>
-
-    <section id="about" aria-labelledby="about-heading">
-      <h2 id="about-heading"><span class="comment">#</span> about</h2>
-      <p>
-        I'm a cybersecurity-focused computer science student at Tennessee Tech
-        (B.S. Computer Science, Cybersecurity concentration, expected May 2029),
-        with a semester abroad at Chung-Ang University in Seoul. I hold the
-        CompTIA Network+ certification and focus on red-team tooling and
-        security operations.
-      </p>
-      <p>
-        I run a bare-metal Proxmox home lab with isolated Linux and Windows
-        VMs, network segmentation, automated backups, and secure remote access
-        — and I mentor fellow students in Tennessee Tech's CyberEagles club.
-      </p>
-      <ul class="skill-tags" aria-label="Key skills">
-        <li>[comptia network+]</li>
-        <li>[nmap]</li>
-        <li>[metasploit]</li>
-        <li>[ffuf]</li>
-        <li>[gobuster]</li>
-        <li>[proxmox]</li>
-        <li>[python]</li>
-        <li>[c++]</li>
-        <li>[linux]</li>
-      </ul>
+    <section id="projects">
+      <h2><em>ls</em> ~/projects/</h2>
+      <a class="row zoom" href="lab/"><strong>proxmox-home-lab/</strong><span>Virtualization, networking and backups</span></a>
+      <a class="row" href="lab/#flask"><strong>web-application-security-lab/</strong><span>Python, Flask and isolated test environments</span></a>
+      <a class="row" href="projects/racing-sim-rig/"><strong>racing-sim-rig/</strong><span>Hardware and race stewardship</span></a>
     </section>
-
-    <section id="projects" aria-labelledby="projects-heading">
-      <h2 id="projects-heading"><span class="comment">#</span> projects</h2>
-      <div class="project-list">
-        <article class="project">
-          <h3><span class="entry-name">proxmox-home-lab</span></h3>
-          <p>
-            Bare-metal virtualization environment hosting isolated Linux and
-            Windows VMs and containerized services. Network segmentation,
-            automated snapshot backups, cluster configuration, and secure
-            remote access to self-hosted services.
-          </p>
-        </article>
-        <article class="project">
-          <h3><span class="entry-name">racing-sim-rig</span></h3>
-          <p>
-            Built a custom home racing sim rig to perform realistic style racing through assetto corsa,
-            F1, and other racing softwares. Official steward for a community driven tournament
-            through Gran Turismo 7 named TMIA Porsche Cup.
-          </p>
-        </article>
+    <section id="about">
+      <h2><em>$</em> fastfetch</h2>
+      <div class="fetch"><img src="profile.webp" alt="Parker McEachern" width="240" height="240">
+        <div><strong>parker@parkermceachern.dev</strong>
+        <dl>
+          <dt>College</dt><dd>Tennessee Tech</dd>
+          <dt>Degree</dt><dd>B.S. Computer Science · Cybersecurity</dd>
+          <dt>Graduation</dt><dd>May 2029 (expected)</dd>
+          <dt>Cert</dt><dd>CompTIA Network+</dd>
+          <dt>OS</dt><dd>Omarchy / Arch Linux</dd>
+          <dt>Tools</dt><dd>Python, C++, Nmap, Metasploit, ffuf, Gobuster</dd>
+        </dl>
+        <div class="swatches"><button data-theme="graphite">Graphite</button><button data-theme="tokyo-night">Tokyo Night</button><button data-theme="gruvbox">Gruvbox</button></div></div>
       </div>
-    </section>
-
-    <section id="pages" aria-labelledby="pages-heading">
-      <h2 id="pages-heading"><span class="comment">#</span> pages</h2>
-      <ul class="page-list">
-        <li><a href="experience/"><span class="verb">cd</span> /experience</a></li>
-        <li><a href="resume/"><span class="verb">cat</span> /resume</a></li>
-        <li><a href="blog/"><span class="verb">ls</span> /blog</a></li>
-        <li><a href="resources/"><span class="verb">ls</span> /resources</a></li>
-        <li><a href="contact/"><span class="verb">ping</span> /contact</a></li>
-      </ul>
+      <p>I'm a sophomore interested in offensive security and how defenders spot the same activity. I spent a semester at Chung-Ang University in Seoul. Outside the lab, I race on a simulator I built at home and serve as a steward for the TMIA Porsche Cup.</p>
     </section>
   </main>
-
-  <footer>
-    <p>&copy; <span id="year">2026</span> Parker McEachern &middot; parkermceachern.dev</p>
-  </footer>
+  <footer>© Parker McEachern · 2026 <a href="contact/">ping me</a></footer>
+  <aside id="terminal" aria-label="Site terminal" hidden>
+    <div class="shell">
+      <button id="toggle" aria-expanded="false" aria-controls="panel"><em>&gt;_</em> Terminal</button>
+      <div id="panel" hidden>
+        <pre role="status" id="output"></pre>
+        <div id="shortcuts">
+          <button>help</button><button>ls</button><button>fastfetch</button><button>cd lab</button><button>theme list</button><button>clear</button>
+        </div>
+      </div>
+      <form id="prompt" hidden>
+        <label for="cmd">parker<span id="cwd"></span>$</label>
+        <input id="cmd" maxlength="120" placeholder="Type help for commands" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Portfolio command">
+        <button type="submit">Run</button>
+      </form>
+      <button id="focus">/ focus</button>
+    </div>
+  </aside>
 </body>
 </html>

@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Network segmentation | Parker McEachern</title>
+  <meta name="description" content="Parker McEachern, computer science student at Tennessee Tech. Cybersecurity, Proxmox home lab and sim racing.">
+  <link rel="icon" href="../../favicon.svg">
+  <link rel="stylesheet" href="../../style.css">
+  <script src="../../script.js" defer></script>
+
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header>
+    <a class="brand" href="../.././" aria-label="Parker McEachern home"><svg width="25" height="24" viewBox="0 0 25 24" aria-hidden="true"><path d="M2 4l8 8-8 8M12 20h12" stroke="currentColor" stroke-width="3" fill="none"/></svg>parker<span>@~/</span></a>
+    <button id="menu" aria-controls="navigation" aria-expanded="false">Menu</button>
+    <nav id="navigation">
+      <a href="../../lab/"><em>cd</em> lab</a>
+      <a href="../../experience/"><em>cd</em> experience</a>
+      <a href="../../resume/"><em>cat</em> resume</a>
+      <a href="../../blog/"><em>ls</em> blog</a>
+      <a href="../../resources/"><em>ls</em> resources</a>
+      <a href="../../contact/"><em>ping</em> me</a>
+    </nav>
+    <select id="theme" aria-label="Color theme"><option value="graphite">Graphite</option><option value="tokyo-night">Tokyo Night</option><option value="gruvbox">Gruvbox</option></select>
+  </header>
+  <main id="main">
+    <h1>Network segmentation</h1>
+    <article>
+    <p>Suppose you want to try a new service on a Linux VM without giving it access to your regular machines. Here’s a small Proxmox exercise using two disposable guests. The names and addresses below are examples, not my private configuration.</p>
+    <h2>Start with the boundary</h2>
+    <p>Put a test client and a service on separate virtual switches. Initially, neither guest needs the internet or a path to the host’s management network.</p>
+    <pre>Client VM      192.0.2.10/24
+  └─ vmbr10    client segment
+
+Service VM     198.51.100.10/24
+  └─ vmbr20    service segment</pre>
+    <h2>Create isolated bridges</h2>
+    <p>On a spare Proxmox node with local console access, open System → Network → Create → Linux Bridge. Create two unused bridges, for example vmbr10 and vmbr20. Leave bridge ports, IP addresses and gateways empty. Review pending changes before applying. Leave the management bridge alone.</p>
+    <p>Give each test VM one network adapter on its own bridge. Set the guest addresses above with no default gateway. Check each guest’s routing table with <code>ip route</code>. There should be no route to the opposite subnet.</p>
+    <h2>Allow one connection</h2>
+    <p>To connect the segments, add a firewall VM with one adapter per bridge. Assign it the .1 address on each subnet and point each guest’s gateway at its local .1 address. Start with forwarding denied. Permit only the client to reach the service on TCP port 443 and allow established replies.</p>
+    <p>With a test HTTPS service running, verify the client can connect. Check the firewall log for a denied connection to a different port, then remove the allow rule and confirm HTTPS stops working. A failed ping alone doesn’t prove the policy works.</p>
+    <a href="https://pve.proxmox.com/pve-docs/chapter-sysadmin.html#sysadmin_network_configuration">Proxmox networking reference</a>
+    </article>
+  </main>
+  <footer>© Parker McEachern · 2026 <a href="../../contact/">ping me</a></footer>
+  <aside id="terminal" aria-label="Site terminal" hidden>
+    <div class="shell">
+      <button id="toggle" aria-expanded="false" aria-controls="panel"><em>&gt;_</em> Terminal</button>
+      <div id="panel" hidden>
+        <pre role="status" id="output"></pre>
+        <div id="shortcuts">
+          <button>help</button><button>ls</button><button>fastfetch</button><button>cd lab</button><button>theme list</button><button>clear</button>
+        </div>
+      </div>
+      <form id="prompt" hidden>
+        <label for="cmd">parker<span id="cwd"></span>$</label>
+        <input id="cmd" maxlength="120" placeholder="Type help for commands" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Portfolio command">
+        <button type="submit">Run</button>
+      </form>
+      <button id="focus">/ focus</button>
+    </div>
+  </aside>
+</body>
+</html>

@@ -1,4 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="12" fill="#0a0e14"/>
-  <text x="32" y="42" font-family="monospace" font-size="28" fill="#39d98a" text-anchor="middle">&gt;_</text>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" fill="#111210"/><path fill="none" stroke="#e9b872" stroke-width="3" d="m5 7 9 9-9 9m10 0h13"/></svg>

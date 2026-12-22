@@ -1,118 +1,80 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Security and learning resources Parker McEachern uses." />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Resources | Parker McEachern</title>
-  <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
-  <link rel="stylesheet" href="../style.css" />
+  <meta name="description" content="Parker McEachern, computer science student at Tennessee Tech. Cybersecurity, Proxmox home lab and sim racing.">
+  <link rel="icon" href="../favicon.svg">
+  <link rel="stylesheet" href="../style.css">
   <script src="../script.js" defer></script>
+
 </head>
 <body>
-  <div class="scanlines" aria-hidden="true"></div>
-
-  <header class="site-header">
-    <nav aria-label="Primary">
-      <a href="../" class="logo">Parker McEachern</a>
-      <ul class="nav-links">
-        <li><a href="../experience/" aria-label="Experience"><span class="verb">cd</span> experience</a></li>
-        <li><a href="../resume/" aria-label="Resume"><span class="verb">cat</span> resume</a></li>
-        <li><a href="../blog/" aria-label="Blog"><span class="verb">ls</span> blog</a></li>
-        <li><a href="../resources/" aria-label="Resources"><span class="verb">ls</span> resources</a></li>
-        <li><a href="../contact/" aria-label="Contact"><span class="verb">ping</span> me</a></li>
-      </ul>
+  <a class="skip" href="#main">Skip to content</a>
+  <header>
+    <a class="brand" href=".././" aria-label="Parker McEachern home"><svg width="25" height="24" viewBox="0 0 25 24" aria-hidden="true"><path d="M2 4l8 8-8 8M12 20h12" stroke="currentColor" stroke-width="3" fill="none"/></svg>parker<span>@~/</span></a>
+    <button id="menu" aria-controls="navigation" aria-expanded="false">Menu</button>
+    <nav id="navigation">
+      <a href="../lab/"><em>cd</em> lab</a>
+      <a href="../experience/"><em>cd</em> experience</a>
+      <a href="../resume/"><em>cat</em> resume</a>
+      <a href="../blog/"><em>ls</em> blog</a>
+      <a href="../resources/" aria-current="page"><em>ls</em> resources</a>
+      <a href="../contact/"><em>ping</em> me</a>
     </nav>
+    <select id="theme" aria-label="Color theme"><option value="graphite">Graphite</option><option value="tokyo-night">Tokyo Night</option><option value="gruvbox">Gruvbox</option></select>
   </header>
-
-  <main>
-    <section aria-labelledby="resources-heading">
-      <p class="kicker"><span class="prompt-path">parker@parkermceachern.dev</span><span class="prompt-sep">:~$</span> ls -la /resources</p>
-      <h1 id="resources-heading">resources</h1>
-
-      <div class="ls-list" aria-label="Table of contents">
-        <a class="ls-row" href="#offensive">
-          <span class="ls-perms">drwxr-xr-x</span>
-          <span class="ls-size">-</span>
-          <span class="ls-user">psm</span>
-          <span class="ls-date">21 Sep 19:35</span>
-          <span class="ls-name">Offensive</span>
-        </a>
-        <a class="ls-row" href="#defensive">
-          <span class="ls-perms">drwxrwxrwx</span>
-          <span class="ls-size">-</span>
-          <span class="ls-user">psm</span>
-          <span class="ls-date">6 Feb 18:05</span>
-          <span class="ls-name">Defensive</span>
-        </a>
-        <a class="ls-row" href="#omarchy">
-          <span class="ls-perms">drwxr-xr-x</span>
-          <span class="ls-size">-</span>
-          <span class="ls-user">psm</span>
-          <span class="ls-date">5 Oct 13:09</span>
-          <span class="ls-name">omarchy</span>
-        </a>
-        <a class="ls-row" href="#online-resources">
-          <span class="ls-perms">drwxr-xr-x</span>
-          <span class="ls-size">-</span>
-          <span class="ls-user">psm</span>
-          <span class="ls-date">1 Oct 15:12</span>
-          <span class="ls-name">Online_Resources</span>
-        </a>
-        <a class="ls-row" href="#ai">
-          <span class="ls-perms">drwxr-xr-r</span>
-          <span class="ls-size">-</span>
-          <span class="ls-user">psm</span>
-          <span class="ls-date">6 Oct 22:01</span>
-          <span class="ls-name">AI</span>
-        </a>
-      </div>
-
-      <h2 id="offensive"><span class="comment">#</span> Offensive/</h2>
-      <p class="muted">Hands-on practice platforms for offensive security.</p>
-      <ul class="resource-list">
-        <li><span class="entry-name">overthewire</span> — <a href="https://overthewire.org" rel="noopener">overthewire.org</a> · wargames (Bandit, Natas) for linux and web fundamentals</li>
-        <li><span class="entry-name">portswigger-academy</span> — <a href="https://portswigger.net/web-security" rel="noopener">portswigger.net/web-security</a> · free web exploitation labs (XSS, SQLi, SSRF)</li>
-        <li><span class="entry-name">picoctf</span> — <a href="https://picoctf.org" rel="noopener">picoctf.org</a> · beginner-friendly CTF challenges</li>
-      </ul>
-
-      <h2 id="defensive"><span class="comment">#</span> Defensive/</h2>
-      <p class="muted">Blue team and detection practice.</p>
-      <ul class="resource-list">
-        <li><span class="entry-name">letsdefend</span> — <a href="https://letsdefend.io" rel="noopener">letsdefend.io</a> · SOC analyst simulations and alert triage</li>
-        <li><span class="entry-name">cyberdefenders</span> — <a href="https://cyberdefenders.org" rel="noopener">cyberdefenders.org</a> · blue team labs and dfir challenges</li>
-        <li><span class="entry-name">btlo</span> — <a href="https://blueteamlabs.online" rel="noopener">blueteamlabs.online</a> · defensive security investigation scenarios</li>
-      </ul>
-
-      <h2 id="omarchy"><span class="comment">#</span> omarchy/</h2>
-      <p class="muted">My daily driver is Omarchy (Arch-based) on Hyprland.</p>
-      <ul class="resource-list">
-        <li><span class="entry-name">omarchy</span> — <a href="https://omarchy.org" rel="noopener">omarchy.org</a> · the Arch + Hyprland setup I run</li>
-        <li><span class="entry-name">arch-wiki</span> — <a href="https://wiki.archlinux.org" rel="noopener">wiki.archlinux.org</a> · the reference for everything Arch</li>
-        <li><span class="entry-name">hyprland-wiki</span> — <a href="https://wiki.hyprland.org" rel="noopener">wiki.hyprland.org</a> · window manager config and tweaks</li>
-        <li><span class="entry-name">bash</span> — <a href="https://devhints.io/bash" rel="noopener">devhints.io/bash</a> · bash scripting reference</li>
-      </ul>
-
-      <h2 id="online-resources"><span class="comment">#</span> Online_Resources/</h2>
-      <p class="muted">Platforms and references I use regularly.</p>
-      <ul class="resource-list">
-        <li><span class="entry-name">hackthebox</span> — <a href="https://www.hackthebox.com" rel="noopener">hackthebox.com</a> · red team training path and boxes</li>
-        <li><span class="entry-name">tryhackme</span> — <a href="https://tryhackme.com" rel="noopener">tryhackme.com</a> · guided offensive and defensive rooms</li>
-        <li><span class="entry-name">proxmox-docs</span> — <a href="https://pve.proxmox.com/wiki/Main_Page" rel="noopener">pve.proxmox.com</a> · VE administration reference for the home lab</li>
-      </ul>
-      <h2 id="ai"><span class="comment">#</span> AI/</h2>
-      <p class="muted">Resources and tools for artificial intelligence.</p>
-      <ul class="resource-list">
-        <li><span class="entry-name">huggingface</span> — <a href="https://huggingface.co" rel="noopener">huggingface.co</a> · machine learning models and datasets</li>
-        <li><span class="entry-name">openai</span> — <a href="https://openai.com" rel="noopener">openai.com</a> · AI research and development</li>
-        <li><span class="entry-name">hermes</span> — <a href="https://hermes-agent.nousresearch.com/" rel="noopener">hermes-agent</a> · AI-powered tools and services</li>
-        <li><span class="entry-name">opencode</span> — <a href="https://opencode.ai/" rel="noopener">opencode.ai</a> · open-source code and development tools</li>
-      </ul>
+  <main id="main">
+    <h1>Resources</h1>
+    <form class="search" action="./"><label for="q">$ grep -ri</label><input type="search" name="q" id="q" maxlength="100" placeholder="Tools, topics or URLs" aria-label="Search resources"><button>Search</button></form>
+    <p id="matches" role="status"></p>
+    <div class="filters"><button class="active">all</button><button>offensive</button><button>defensive</button><button>omarchy</button><button>online-resources</button><button>ai</button></div><div id="results"><section id="offensive"><h2>offensive/</h2>
+      <a class="row" href="https://overthewire.org"><strong>overthewire</strong><span>wargames (Bandit, Natas) for linux and web fundamentals</span></a>
+      <a class="row" href="https://portswigger.net/web-security"><strong>portswigger-academy</strong><span>free web exploitation labs (XSS, SQLi, SSRF)</span></a>
+      <a class="row" href="https://picoctf.org"><strong>picoctf</strong><span>beginner-friendly CTF challenges</span></a>
     </section>
+<section id="defensive"><h2>defensive/</h2>
+      <a class="row" href="https://letsdefend.io"><strong>letsdefend</strong><span>SOC analyst simulations and alert triage</span></a>
+      <a class="row" href="https://cyberdefenders.org"><strong>cyberdefenders</strong><span>blue team labs and dfir challenges</span></a>
+      <a class="row" href="https://blueteamlabs.online"><strong>btlo</strong><span>defensive security investigation scenarios</span></a>
+    </section>
+<section id="omarchy"><h2>omarchy/</h2>
+      <a class="row" href="https://omarchy.org"><strong>omarchy</strong><span>the Arch + Hyprland setup I run</span></a>
+      <a class="row" href="https://wiki.archlinux.org"><strong>arch-wiki</strong><span>the reference for everything Arch</span></a>
+      <a class="row" href="https://wiki.hyprland.org"><strong>hyprland-wiki</strong><span>window manager config and tweaks</span></a>
+      <a class="row" href="https://devhints.io/bash"><strong>bash</strong><span>bash scripting reference</span></a>
+    </section>
+<section id="online-resources"><h2>online-resources/</h2>
+      <a class="row" href="https://www.hackthebox.com"><strong>hackthebox</strong><span>red team training path and boxes</span></a>
+      <a class="row" href="https://tryhackme.com"><strong>tryhackme</strong><span>guided offensive and defensive rooms</span></a>
+      <a class="row" href="https://pve.proxmox.com/wiki/Main_Page"><strong>proxmox-docs</strong><span>VE administration reference for the home lab</span></a>
+    </section>
+<section id="ai"><h2>ai/</h2>
+      <a class="row" href="https://huggingface.co"><strong>huggingface</strong><span>machine learning models and datasets</span></a>
+      <a class="row" href="https://openai.com"><strong>openai</strong><span>AI research and development</span></a>
+      <a class="row" href="https://hermes-agent.nousresearch.com/"><strong>hermes</strong><span>AI-powered tools and services</span></a>
+      <a class="row" href="https://opencode.ai/"><strong>opencode</strong><span>open-source code and development tools</span></a>
+    </section>
+</div>
   </main>
-
-  <footer>
-    <p>&copy; <span id="year">2026</span> Parker McEachern &middot; parkermceachern.dev</p>
-  </footer>
+  <footer>© Parker McEachern · 2026 <a href="../contact/">ping me</a></footer>
+  <aside id="terminal" aria-label="Site terminal" hidden>
+    <div class="shell">
+      <button id="toggle" aria-expanded="false" aria-controls="panel"><em>&gt;_</em> Terminal</button>
+      <div id="panel" hidden>
+        <pre role="status" id="output"></pre>
+        <div id="shortcuts">
+          <button>help</button><button>ls</button><button>fastfetch</button><button>cd lab</button><button>theme list</button><button>clear</button>
+        </div>
+      </div>
+      <form id="prompt" hidden>
+        <label for="cmd">parker<span id="cwd"></span>$</label>
+        <input id="cmd" maxlength="120" placeholder="Type help for commands" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Portfolio command">
+        <button type="submit">Run</button>
+      </form>
+      <button id="focus">/ focus</button>
+    </div>
+  </aside>
 </body>
 </html>
