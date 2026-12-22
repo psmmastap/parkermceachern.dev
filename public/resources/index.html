@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Resources | Parker McEachern</title>
+  <title>Cybersecurity resources | Parker McEachern</title>
   <meta name="description" content="Parker McEachern, computer science student at Tennessee Tech. Cybersecurity, Proxmox home lab and sim racing.">
   <link rel="icon" href="../favicon.svg">
   <link rel="stylesheet" href="../style.css">
@@ -29,26 +29,162 @@
     <h1>Resources</h1>
     <form class="search" action="./"><label for="q">$ grep -ri</label><input type="search" name="q" id="q" maxlength="100" placeholder="Tools, topics or URLs" aria-label="Search resources"><button>Search</button></form>
     <p id="matches" role="status"></p>
-    <div class="filters"><button class="active">all</button><button>offensive</button><button>defensive</button><button>omarchy</button><button>online-resources</button><button>ai</button></div><div id="results"><section id="offensive"><h2>offensive/</h2>
+    <div class="filters" aria-label="Filter resources by topic"><button class="active">all</button></div>
+    <div id="results">
+    <section id="offensive"><h2>offensive/</h2>
+      <a class="row" href="https://pwn.college/"><strong>pwn.college</strong><span>Start with Linux Luminarium, then work through computing fundamentals and CTF challenges.</span></a>
       <a class="row" href="https://overthewire.org"><strong>overthewire</strong><span>wargames (Bandit, Natas) for linux and web fundamentals</span></a>
       <a class="row" href="https://portswigger.net/web-security"><strong>portswigger-academy</strong><span>free web exploitation labs (XSS, SQLi, SSRF)</span></a>
       <a class="row" href="https://picoctf.org"><strong>picoctf</strong><span>beginner-friendly CTF challenges</span></a>
+      <a class="row" href="https://www.hackthebox.com"><strong>hackthebox</strong><span>Guided security courses and purpose-built lab machines.</span></a>
+      <a class="row" href="https://tryhackme.com"><strong>tryhackme</strong><span>Guided offensive and defensive rooms with browser-based labs.</span></a>
+    </section>
+    <section id="foundations"><h2>foundations/</h2>
+      <a class="row" href="https://www.cybrary.it/"><strong>cybrary</strong><span>Security courses and structured learning paths for analysts and administrators.</span></a>
+      <a class="row" href="https://cs50.harvard.edu/cybersecurity/"><strong>cs50-cybersecurity</strong><span>Harvard’s introduction to securing accounts, devices, software and data.</span></a>
+      <a class="row" href="https://cs50.harvard.edu/x/"><strong>cs50x</strong><span>Learn C, memory management, Python and SQL through weekly problem sets.</span></a>
+      <a class="row" href="https://missing.csail.mit.edu/"><strong>the-missing-semester</strong><span>MIT lessons on the shell, Git, debugging and automating daily tasks.</span></a>
+      <a class="row" href="https://www.netacad.com/"><strong>cisco-networking-academy</strong><span>Beginner networking and cybersecurity courses, including Packet Tracer labs.</span></a>
+      <a class="row" href="https://www.professormesser.com/"><strong>professor-messer</strong><span>Video lessons and study groups for CompTIA A+, Network+ and Security+.</span></a>
+      <a class="row" href="https://www.cyberseek.org/"><strong>cyberseek</strong><span>Compare security job roles, career pathways and US hiring data.</span></a>
+      <a class="row" href="https://www.nist.gov/itl/applied-cybersecurity/nice/nice-framework-resource-center"><strong>nice-framework</strong><span>Look up the tasks and skills associated with cybersecurity work roles.</span></a>
+      <a class="row" href="https://www.open.edu/openlearn/"><strong>openlearn</strong><span>Free Open University courses in computing, networking and digital safety.</span></a>
+    </section>
+    <section id="ctf"><h2>ctf/</h2>
+      <a class="row" href="https://ctftime.org/"><strong>ctftime</strong><span>Find upcoming capture-the-flag events, team rankings and past writeups.</span></a>
+      <a class="row" href="https://ctf101.org/"><strong>ctf-101</strong><span>A beginner’s handbook for understanding common competition categories.</span></a>
+      <a class="row" href="https://ctflearn.com/"><strong>ctflearn</strong><span>Short community challenges sorted by topic and difficulty.</span></a>
+      <a class="row" href="https://pwnable.kr/"><strong>pwnable.kr</strong><span>CTF puzzles for practicing low-level systems concepts in a game environment.</span></a>
+      <a class="row" href="https://www.sans.org/mlp/holiday-hack-challenge/"><strong>holiday-hack-challenge</strong><span>SANS seasonal puzzles that combine storytelling and practical security exercises.</span></a>
+      <a class="row" href="https://www.nationalccdc.org/"><strong>ccdc</strong><span>Competition rules and regional information for collegiate cyber defense teams.</span></a>
+      <a class="row" href="https://www.nationalcyberleague.org/"><strong>national-cyber-league</strong><span>Individual and team competitions for students, with practice challenges.</span></a>
+      <a class="row" href="https://www.uscyberpatriot.org/"><strong>cyberpatriot</strong><span>Training materials and competition details for youth cyber defense teams.</span></a>
+    </section>
+    <section id="appsec"><h2>appsec/</h2>
+      <a class="row" href="https://owasp.org/Top10/"><strong>owasp-top-10</strong><span>Common web application security risks and how developers can prevent them.</span></a>
+      <a class="row" href="https://owasp.org/www-project-api-security/"><strong>owasp-api-security</strong><span>API authorization, authentication and resource consumption risks.</span></a>
+      <a class="row" href="https://cheatsheetseries.owasp.org/"><strong>owasp-cheat-sheets</strong><span>Implementation guidance for sessions, passwords, input validation and logging.</span></a>
+      <a class="row" href="https://owasp.org/www-project-application-security-verification-standard/"><strong>owasp-asvs</strong><span>Turn application security requirements into testable acceptance criteria.</span></a>
+      <a class="row" href="https://owasp.org/www-project-juice-shop/"><strong>juice-shop</strong><span>A deliberately vulnerable web app for isolated classroom exercises.</span></a>
+      <a class="row" href="https://owasp.org/www-project-webgoat/"><strong>webgoat</strong><span>Guided local lessons covering web security mistakes and mitigations.</span></a>
+      <a class="row" href="https://developer.mozilla.org/en-US/docs/Web/Security"><strong>mdn-web-security</strong><span>Browser security, same-origin policy, HTTPS and content security policy.</span></a>
+      <a class="row" href="https://web.dev/learn/privacy/"><strong>web-privacy</strong><span>Learn how browsers handle user data, tracking and third-party content.</span></a>
+      <a class="row" href="https://cwe.mitre.org/"><strong>mitre-cwe</strong><span>Find examples and mitigations for recurring software weakness classes.</span></a>
+      <a class="row" href="https://openssf.org/"><strong>openssf</strong><span>Secure open-source development courses and software supply chain guidance.</span></a>
+      <a class="row" href="https://slsa.dev/"><strong>slsa</strong><span>Understand build provenance and protecting software releases from tampering.</span></a>
+      <a class="row" href="https://www.sigstore.dev/"><strong>sigstore</strong><span>Documentation for signing releases and verifying artifact provenance.</span></a>
+      <a class="row" href="https://flask.palletsprojects.com/en/stable/web-security/"><strong>flask-security</strong><span>Python-specific guidance on secure cookies, request limits and security headers.</span></a>
     </section>
 <section id="defensive"><h2>defensive/</h2>
       <a class="row" href="https://letsdefend.io"><strong>letsdefend</strong><span>SOC analyst simulations and alert triage</span></a>
       <a class="row" href="https://cyberdefenders.org"><strong>cyberdefenders</strong><span>blue team labs and dfir challenges</span></a>
       <a class="row" href="https://blueteamlabs.online"><strong>btlo</strong><span>defensive security investigation scenarios</span></a>
+      <a class="row" href="https://www.splunk.com/en_us/training.html"><strong>splunk-training</strong><span>Learn SPL and investigate logs in a SIEM.</span></a>
+      <a class="row" href="https://learn.microsoft.com/en-us/azure/sentinel/"><strong>microsoft-sentinel</strong><span>Connect log sources, investigate incidents and manage SIEM analytics rules.</span></a>
+      <a class="row" href="https://learn.microsoft.com/en-us/kusto/query/"><strong>kql-reference</strong><span>Microsoft Kusto Query Language syntax and worked query examples.</span></a>
+      <a class="row" href="https://www.elastic.co/docs/solutions/security"><strong>elastic-security</strong><span>Endpoint monitoring, alert triage and detection rule documentation.</span></a>
+      <a class="row" href="https://sigmahq.io/"><strong>sigma</strong><span>Learn the portable rule format for describing suspicious log events.</span></a>
+      <a class="row" href="https://attack.mitre.org/"><strong>mitre-attack</strong><span>Map incident observations to documented adversary behaviors and mitigations.</span></a>
+      <a class="row" href="https://d3fend.mitre.org/"><strong>mitre-d3fend</strong><span>Explore defensive techniques and the artifacts they protect or monitor.</span></a>
+      <a class="row" href="https://documentation.wazuh.com/"><strong>wazuh</strong><span>Deploy a home lab SIEM and learn file integrity monitoring and log collection.</span></a>
+      <a class="row" href="https://docs.securityonion.net/"><strong>security-onion</strong><span>Build a network monitoring lab and investigate alerts across multiple data sources.</span></a>
+      <a class="row" href="https://www.cisecurity.org/cis-benchmarks"><strong>cis-benchmarks</strong><span>Compare Linux, Windows and cloud configurations with hardening baselines.</span></a>
+      <a class="row" href="https://www.cisa.gov/resources-tools/services/cisa-tabletop-exercise-packages"><strong>cisa-tabletop-exercises</strong><span>Run a team incident response exercise using prepared scenarios and discussion prompts.</span></a>
+    </section>
+    <section id="forensics"><h2>forensics/</h2>
+      <a class="row" href="https://www.dfir.training/"><strong>dfir-training</strong><span>Directory of digital forensics courses, tools and events.</span></a>
+      <a class="row" href="https://www.dfirdiva.com/"><strong>dfir-diva</strong><span>Find free and low-cost incident response training by topic.</span></a>
+      <a class="row" href="https://digitalcorpora.org/"><strong>digital-corpora</strong><span>Practice with research datasets, disk images and network captures.</span></a>
+      <a class="row" href="https://cfreds.nist.gov/"><strong>nist-cfreds</strong><span>Documented forensic reference datasets for testing analysis tools.</span></a>
+      <a class="row" href="https://www.autopsy.com/"><strong>autopsy</strong><span>Examine disk images, recover files and explore filesystem timelines.</span></a>
+      <a class="row" href="https://sleuthkit.org/"><strong>sleuth-kit</strong><span>Command-line disk and filesystem forensics utilities.</span></a>
+      <a class="row" href="https://volatility3.readthedocs.io/"><strong>volatility-3</strong><span>Reference for Windows and Linux memory forensics.</span></a>
+      <a class="row" href="https://docs.velociraptor.app/"><strong>velociraptor</strong><span>Collect and investigate endpoint artifacts during incident response.</span></a>
+      <a class="row" href="https://plaso.readthedocs.io/"><strong>plaso</strong><span>Build forensic timelines from multiple sources with log2timeline.</span></a>
+      <a class="row" href="https://timesketch.org/"><strong>timesketch</strong><span>Explore, annotate and collaborate on forensic timelines.</span></a>
+      <a class="row" href="https://ericzimmerman.github.io/"><strong>zimmerman-tools</strong><span>Windows artifact parsers for registry hives, event logs and filesystem metadata.</span></a>
+      <a class="row" href="https://www.sans.org/posters/"><strong>sans-posters</strong><span>Printable references for Windows artifacts, Linux forensics and incident handling.</span></a>
+    </section>
+    <section id="networking"><h2>networking/</h2>
+      <a class="row" href="https://www.wireshark.org/docs/"><strong>wireshark</strong><span>Packet analysis guides and the display filter reference.</span></a>
+      <a class="row" href="https://wiki.wireshark.org/SampleCaptures"><strong>sample-captures</strong><span>Download example PCAP files to study protocols in Wireshark.</span></a>
+      <a class="row" href="https://www.tcpdump.org/manpages/tcpdump.1.html"><strong>tcpdump</strong><span>Linux command-line packet capture flags and filter examples.</span></a>
+      <a class="row" href="https://docs.zeek.org/"><strong>zeek</strong><span>Understand connection, DNS and HTTP logs generated from network traffic.</span></a>
+      <a class="row" href="https://docs.suricata.io/"><strong>suricata</strong><span>Network intrusion detection, alert rules and EVE JSON logs.</span></a>
+      <a class="row" href="https://www.practicalnetworking.net/"><strong>practical-networking</strong><span>Visual explanations of subnetting, VLANs, routing, ARP and NAT.</span></a>
+      <a class="row" href="https://www.cloudflare.com/learning/"><strong>cloudflare-learning</strong><span>Short explainers on DNS, HTTP, TLS and internet infrastructure.</span></a>
+      <a class="row" href="https://www.rfc-editor.org/"><strong>rfc-editor</strong><span>Look up the original technical standards for internet protocols.</span></a>
+      <a class="row" href="https://www.iana.org/assignments/service-names-port-numbers/service-names-port-numbers.xhtml"><strong>iana-ports</strong><span>Official registry of assigned service names and port numbers.</span></a>
+      <a class="row" href="https://docs.gns3.com/"><strong>gns3</strong><span>Emulate network topologies and practice routing in a virtual lab.</span></a>
+    </section>
+    <section id="windows"><h2>windows/</h2>
+      <a class="row" href="https://learn.microsoft.com/en-us/sysinternals/"><strong>sysinternals</strong><span>Microsoft utilities for inspecting processes, startup entries and file activity.</span></a>
+      <a class="row" href="https://learn.microsoft.com/en-us/sysinternals/downloads/sysmon"><strong>sysmon</strong><span>Understand Windows process creation, network and file event telemetry.</span></a>
+      <a class="row" href="https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/"><strong>active-directory</strong><span>Microsoft documentation for AD domains, identity and directory services.</span></a>
+      <a class="row" href="https://learn.microsoft.com/en-us/powershell/"><strong>powershell</strong><span>Learn the pipeline, cmdlets, scripting and Windows administration.</span></a>
+      <a class="row" href="https://learn.microsoft.com/en-us/defender-endpoint/"><strong>defender-for-endpoint</strong><span>Endpoint protection, device investigations and response actions.</span></a>
+      <a class="row" href="https://www.ultimatewindowssecurity.com/securitylog/encyclopedia/"><strong>windows-event-ids</strong><span>Look up Security log event IDs, fields and sample messages.</span></a>
+    </section>
+    <section id="linux"><h2>linux/</h2>
+      <a class="row" href="https://linuxcommand.org/tlcl.php"><strong>the-linux-command-line</strong><span>A downloadable book covering files, permissions, pipelines and shell scripts.</span></a>
+      <a class="row" href="https://man7.org/linux/man-pages/"><strong>linux-man-pages</strong><span>Search Linux system calls, library functions and administration manuals.</span></a>
+      <a class="row" href="https://www.gnu.org/software/bash/manual/"><strong>bash-manual</strong><span>Read how quoting, expansion, redirection and shell builtins work.</span></a>
+      <a class="row" href="https://www.shellcheck.net/"><strong>shellcheck</strong><span>Catch quoting errors and portability problems in shell scripts.</span></a>
+      <a class="row" href="https://tldr.sh/"><strong>tldr</strong><span>Short, example-driven command references for everyday terminal work.</span></a>
+      <a class="row" href="https://docs.kernel.org/"><strong>kernel-docs</strong><span>Linux kernel administration, networking and security documentation.</span></a>
+      <a class="row" href="https://ubuntu.com/server/docs"><strong>ubuntu-server</strong><span>Step-by-step Linux server administration and hardening tutorials.</span></a>
+      <a class="row" href="https://www.debian.org/doc/manuals/debian-handbook/"><strong>debian-handbook</strong><span>Understand the Debian systems underneath a Proxmox installation.</span></a>
+    </section>
+    <section id="homelab"><h2>homelab/</h2>
+      <a class="row" href="https://pve.proxmox.com/wiki/Main_Page"><strong>proxmox-docs</strong><span>Proxmox VE administration reference for the home lab.</span></a>
+      <a class="row" href="https://pbs.proxmox.com/docs/"><strong>proxmox-backup-server</strong><span>Plan retention, verification and restores for virtual machines and containers.</span></a>
+      <a class="row" href="https://docs.opnsense.org/"><strong>opnsense</strong><span>Firewall rules, VLANs, DNS, DHCP and network segmentation.</span></a>
+      <a class="row" href="https://docs.ansible.com/"><strong>ansible</strong><span>Automate Linux and Windows configuration with inventories and playbooks.</span></a>
+      <a class="row" href="https://cloudinit.readthedocs.io/"><strong>cloud-init</strong><span>Configure users, packages and networking on a VM’s first boot.</span></a>
+      <a class="row" href="https://docs.docker.com/"><strong>docker</strong><span>Learn container networking, volumes and multi-service Compose projects.</span></a>
+      <a class="row" href="https://docs.goauthentik.io/"><strong>authentik</strong><span>Set up identity providers, access policies and single sign-on.</span></a>
+      <a class="row" href="https://caddyserver.com/docs/"><strong>caddy</strong><span>Understand reverse proxies, automatic HTTPS and web server configuration.</span></a>
+      <a class="row" href="https://prometheus.io/docs/introduction/overview/"><strong>prometheus</strong><span>Monitor server metrics and learn the PromQL query language.</span></a>
+      <a class="row" href="https://grafana.com/docs/"><strong>grafana</strong><span>Build monitoring dashboards and alerts from logs and metrics.</span></a>
+    </section>
+    <section id="cloud"><h2>cloud/</h2>
+      <a class="row" href="https://docs.aws.amazon.com/wellarchitected/latest/security-pillar/welcome.html"><strong>aws-security-pillar</strong><span>Review AWS identity, infrastructure protection and incident response design.</span></a>
+      <a class="row" href="https://docs.aws.amazon.com/IAM/latest/UserGuide/"><strong>aws-iam</strong><span>Learn roles, permissions and how AWS evaluates access policies.</span></a>
+      <a class="row" href="https://learn.microsoft.com/en-us/azure/security/"><strong>azure-security</strong><span>Microsoft cloud security architecture and service-specific controls.</span></a>
+      <a class="row" href="https://cloud.google.com/security/best-practices"><strong>google-cloud-security</strong><span>Guidance for securing Google Cloud infrastructure and workloads.</span></a>
+      <a class="row" href="https://kubernetes.io/docs/concepts/security/"><strong>kubernetes-security</strong><span>Pod security, service accounts and cluster access controls.</span></a>
+      <a class="row" href="https://developer.hashicorp.com/terraform/tutorials"><strong>terraform</strong><span>Practice reproducible infrastructure deployment with provider-specific tutorials.</span></a>
+      <a class="row" href="https://cloudsecurityalliance.org/"><strong>cloud-security-alliance</strong><span>Cloud controls, research and guidance for evaluating service providers.</span></a>
+    </section>
+    <section id="advisories"><h2>advisories/</h2>
+      <a class="row" href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog"><strong>cisa-kev</strong><span>Prioritize patching using documented evidence of exploitation.</span></a>
+      <a class="row" href="https://www.cisa.gov/news-events/cybersecurity-advisories"><strong>cisa-advisories</strong><span>Read government guidance on affected products and mitigations.</span></a>
+      <a class="row" href="https://nvd.nist.gov/"><strong>nist-nvd</strong><span>Search CVE records for severity ratings and vendor references.</span></a>
+      <a class="row" href="https://www.cve.org/"><strong>cve-program</strong><span>Look up official vulnerability identifiers and published records.</span></a>
+      <a class="row" href="https://www.first.org/cvss/"><strong>cvss</strong><span>Learn how vulnerability severity scores and vectors are calculated.</span></a>
+      <a class="row" href="https://www.first.org/epss/"><strong>epss</strong><span>Understand exploitation probability estimates for patch prioritization.</span></a>
+      <a class="row" href="https://osv.dev/"><strong>osv</strong><span>Check open-source package versions against published security advisories.</span></a>
+      <a class="row" href="https://github.com/advisories"><strong>github-advisories</strong><span>Find affected dependency versions and releases containing fixes.</span></a>
+      <a class="row" href="https://msrc.microsoft.com/update-guide/"><strong>microsoft-update-guide</strong><span>Check Windows and Microsoft product patches by release date or CVE.</span></a>
+      <a class="row" href="https://security-tracker.debian.org/tracker/"><strong>debian-security-tracker</strong><span>Check whether a Debian package has a fix in your release.</span></a>
+    </section>
+    <section id="reading"><h2>reading/</h2>
+      <a class="row" href="https://krebsonsecurity.com/"><strong>krebs-on-security</strong><span>Investigative reporting on cybercrime, fraud and data breaches.</span></a>
+      <a class="row" href="https://www.schneier.com/"><strong>schneier-on-security</strong><span>Essays on security engineering, privacy and public policy.</span></a>
+      <a class="row" href="https://therecord.media/"><strong>the-record</strong><span>Cybersecurity news covering incidents, policy and international affairs.</span></a>
+      <a class="row" href="https://www.bleepingcomputer.com/"><strong>bleepingcomputer</strong><span>Security news, software updates and incident reporting.</span></a>
+      <a class="row" href="https://isc.sans.edu/"><strong>sans-internet-storm-center</strong><span>Daily analyst diaries and short security news podcasts.</span></a>
+      <a class="row" href="https://www.microsoft.com/en-us/security/blog/"><strong>microsoft-security-blog</strong><span>Threat research, identity protection and incident response case studies.</span></a>
+      <a class="row" href="https://blog.talosintelligence.com/"><strong>cisco-talos</strong><span>Threat intelligence reports and defensive analysis from Cisco researchers.</span></a>
+      <a class="row" href="https://www.verizon.com/business/resources/reports/dbir/"><strong>verizon-dbir</strong><span>Annual data breach statistics, incident patterns and industry comparisons.</span></a>
+      <a class="row" href="https://darknetdiaries.com/"><strong>darknet-diaries</strong><span>Podcast interviews about real security incidents and the people involved.</span></a>
+      <a class="row" href="https://www.usenix.org/conferences"><strong>usenix</strong><span>Open research papers and recorded talks on security and systems engineering.</span></a>
     </section>
 <section id="omarchy"><h2>omarchy/</h2>
       <a class="row" href="https://omarchy.org"><strong>omarchy</strong><span>the Arch + Hyprland setup I run</span></a>
       <a class="row" href="https://wiki.archlinux.org"><strong>arch-wiki</strong><span>the reference for everything Arch</span></a>
       <a class="row" href="https://wiki.hyprland.org"><strong>hyprland-wiki</strong><span>window manager config and tweaks</span></a>
       <a class="row" href="https://devhints.io/bash"><strong>bash</strong><span>bash scripting reference</span></a>
-    </section>
-<section id="online-resources"><h2>online-resources/</h2>
-      <a class="row" href="https://www.hackthebox.com"><strong>hackthebox</strong><span>red team training path and boxes</span></a>
-      <a class="row" href="https://tryhackme.com"><strong>tryhackme</strong><span>guided offensive and defensive rooms</span></a>
-      <a class="row" href="https://pve.proxmox.com/wiki/Main_Page"><strong>proxmox-docs</strong><span>VE administration reference for the home lab</span></a>
     </section>
 <section id="ai"><h2>ai/</h2>
       <a class="row" href="https://huggingface.co"><strong>huggingface</strong><span>machine learning models and datasets</span></a>

@@ -48,9 +48,16 @@ if ($("#copy")) $("#copy").onclick = async () => {
 };
 
 const search = $("#q");
+const directories = all("#results section");
+for (const section of directories) {
+  const button = document.createElement("button");
+  button.textContent = section.id;
+  $(".filters").append(button);
+}
+const compact = text => text.replace(/[.\s_-]/g, "");
 const rows = all("#results .row").map(link => ({
   link, fields: [...link.children].map(node => [node, node.textContent]),
-  index: [link.parentElement.id, link.href, link.textContent].join(" ").toLowerCase()
+  index: [link.parentElement.id, link.href, link.innerText, compact(link.querySelector("strong").textContent)].join(" ").toLowerCase()
 }));
 let group = "all";
 function filter() {
@@ -59,22 +66,29 @@ function filter() {
     button.classList.toggle("active", button.textContent === group);
   }
   if (!search) return;
-  const term = search.value.trim().toLowerCase();
+  const terms = search.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
   let count = 0;
   for (const {link, fields, index} of rows) {
-    link.hidden = (group !== "all" && group !== link.parentElement.id) || !index.includes(term);
+    link.hidden = (group !== "all" && group !== link.parentElement.id) || !terms.every(term => index.includes(term));
     if (link.hidden) continue;
     count++;
     for (const [node, text] of fields) {
-      node.textContent = text;
-      const start = text.toLowerCase().indexOf(term);
-      if (!term || start < 0) continue;
-      const mark = document.createElement("mark");
-      mark.textContent = text.slice(start, start + term.length);
-      node.replaceChildren(text.slice(0, start), mark, text.slice(start + term.length));
+      const lower = text.toLowerCase();
+      const parts = [];
+      let offset = 0;
+      for (let i = 0; i < lower.length; i++) {
+        const term = terms.find(word => lower.startsWith(word, i));
+        if (!term) continue;
+        const mark = document.createElement("mark");
+        mark.textContent = text.slice(i, i + term.length);
+        parts.push(text.slice(offset, i), mark);
+        offset = i + term.length;
+        i = offset - 1;
+      }
+      node.replaceChildren(...parts, text.slice(offset));
     }
   }
-  for (const section of all("#results section")) section.hidden = !section.querySelector(".row:not([hidden])");
+  for (const section of directories) section.hidden = !section.querySelector(".row:not([hidden])");
   $("#matches").textContent = count ? `${count} matching resource${count === 1 ? "" : "s"}` : "No matches. Try another term or select all directories.";
   const url = new URL(location.href);
   for (const [key, value] of [["q", search.value], ["group", group === "all" ? "" : group]]) {
@@ -86,7 +100,7 @@ function filter() {
 if (search) {
   const params = new URLSearchParams(location.search);
   search.value = (params.get("q") || "").slice(0, 100);
-  if (all(".filters button").some(b => b.textContent === params.get("group"))) group = params.get("group");
+  if (directories.some(section => section.id === params.get("group"))) group = params.get("group");
   search.oninput = filter;
   search.form.onsubmit = event => {
     event.preventDefault();
