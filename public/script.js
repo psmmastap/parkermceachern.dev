@@ -58,7 +58,6 @@ function filter() {
     button.setAttribute("aria-pressed", button.textContent === group);
     button.classList.toggle("active", button.textContent === group);
   }
-  for (const item of all("[data-group]")) item.hidden = group !== "all" && group !== item.dataset.group;
   if (!search) return;
   const term = search.value.trim().toLowerCase();
   let count = 0;
@@ -107,7 +106,7 @@ const routes = new Map(Object.entries({
   "~": "/", lab: "/lab/", experience: "/experience/", blog: "/blog/",
   resources: "/resources/", resume: "/resume/", contact: "/contact/",
   projects: "/#projects", about: "/#about", "blog/segmentation": "/blog/segmentation/",
-  "blog/rebuild": "/blog/#rebuild", "blog/memory": "/blog/#memory",
+  "blog/rebuild": "/blog/rebuild/", "blog/memory": "/blog/memory/",
   "projects/proxmox-home-lab": "/lab/", "projects/web-application-security-lab": "/lab/#flask",
   "projects/racing-sim-rig": "/projects/racing-sim-rig/"
 }));

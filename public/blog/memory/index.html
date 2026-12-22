@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>One loose DIMM | Parker McEachern</title>
+  <meta name="description" content="Diagnosing an ECC warning after a RAM upgrade.">
+  <link rel="icon" href="../../favicon.svg">
+  <link rel="stylesheet" href="../../style.css">
+  <script src="../../script.js" defer></script>
+
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header>
+    <a class="brand" href="../.././" aria-label="Parker McEachern home"><svg width="25" height="24" viewBox="0 0 25 24" aria-hidden="true"><path d="M2 4l8 8-8 8M12 20h12" stroke="currentColor" stroke-width="3" fill="none"/></svg>parker<span>@~/</span></a>
+    <button id="menu" aria-controls="navigation" aria-expanded="false">Menu</button>
+    <nav id="navigation">
+      <a href="../../lab/"><em>cd</em> lab</a>
+      <a href="../../experience/"><em>cd</em> experience</a>
+      <a href="../../resume/"><em>cat</em> resume</a>
+      <a href="../../blog/"><em>ls</em> blog</a>
+      <a href="../../resources/"><em>ls</em> resources</a>
+      <a href="../../contact/"><em>ping</em> me</a>
+    </nav>
+    <select id="theme" aria-label="Color theme"><option value="graphite">Graphite</option><option value="tokyo-night">Tokyo Night</option><option value="gruvbox">Gruvbox</option></select>
+  </header>
+  <main id="main">
+    <h1>One loose DIMM</h1>
+    <article>
+      <p>After I added four 16 GB sticks to my PowerEdge, the kernel reported a <code>CMCI storm</code>. The machine could see all 128 GB, but the management log showed repeated correctable ECC errors on one slot.</p>
+      <p>Reseating that stick fixed it. If the warnings had continued, my next test would have been to swap two modules and check whether the error followed the stick or stayed with the slot.</p>
+      <a href="../">All lab notes</a>
+    </article>
+  </main>
+  <footer>© Parker McEachern · 2026 <a href="../../contact/">ping me</a></footer>
+  <aside id="terminal" aria-label="Site terminal" hidden>
+    <div class="shell">
+      <button id="toggle" aria-expanded="false" aria-controls="panel"><em>&gt;_</em> Terminal</button>
+      <div id="panel" hidden>
+        <pre role="status" id="output"></pre>
+        <div id="shortcuts">
+          <button>help</button><button>ls</button><button>fastfetch</button><button>cd lab</button><button>theme list</button><button>clear</button>
+        </div>
+      </div>
+      <form id="prompt" hidden>
+        <label for="cmd">parker<span id="cwd"></span>$</label>
+        <input id="cmd" maxlength="120" placeholder="Type help for commands" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Portfolio command">
+        <button type="submit">Run</button>
+      </form>
+      <button id="focus">/ focus</button>
+    </div>
+  </aside>
+</body>
+</html>

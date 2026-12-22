@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rebuilding 13 VMs without 13 installers | Parker McEachern</title>
+  <meta name="description" content="Cloud images, cloud-init and snapshots.">
+  <link rel="icon" href="../../favicon.svg">
+  <link rel="stylesheet" href="../../style.css">
+  <script src="../../script.js" defer></script>
+
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header>
+    <a class="brand" href="../.././" aria-label="Parker McEachern home"><svg width="25" height="24" viewBox="0 0 25 24" aria-hidden="true"><path d="M2 4l8 8-8 8M12 20h12" stroke="currentColor" stroke-width="3" fill="none"/></svg>parker<span>@~/</span></a>
+    <button id="menu" aria-controls="navigation" aria-expanded="false">Menu</button>
+    <nav id="navigation">
+      <a href="../../lab/"><em>cd</em> lab</a>
+      <a href="../../experience/"><em>cd</em> experience</a>
+      <a href="../../resume/"><em>cat</em> resume</a>
+      <a href="../../blog/"><em>ls</em> blog</a>
+      <a href="../../resources/"><em>ls</em> resources</a>
+      <a href="../../contact/"><em>ping</em> me</a>
+    </nav>
+    <select id="theme" aria-label="Color theme"><option value="graphite">Graphite</option><option value="tokyo-night">Tokyo Night</option><option value="gruvbox">Gruvbox</option></select>
+  </header>
+  <main id="main">
+    <h1>Rebuilding 13 VMs without 13 installers</h1>
+    <article>
+      <p>My practice lab needs one Ansible control machine and twelve Linux guests. I wanted to repeat the same exercise across distributions without spending the day clicking through installers.</p>
+      <h2>Start with a list</h2>
+      <p>I keep one row per machine with its name, image, memory allocation and network settings. My build script reads that list, imports the distribution’s official cloud image into Proxmox and grows the virtual disk to 20 GB.</p>
+      <h2>Let the first boot do the setup</h2>
+      <p>Each VM gets its own cloud-init file for the hostname, users and packages. Once the guest boots and I verify that setup finished, I take a snapshot called <code>clean</code>.</p>
+      <h2>Choose a reset point</h2>
+      <p>I take another snapshot after the services are running, then one more after setting up an exercise. To retry the exercise I restore the last snapshot. To test a new configuration I start from <code>clean</code>. The distinction saves me from rebuilding the lab every time I want to change one thing.</p>
+      <a href="../">All lab notes</a>
+    </article>
+  </main>
+  <footer>© Parker McEachern · 2026 <a href="../../contact/">ping me</a></footer>
+  <aside id="terminal" aria-label="Site terminal" hidden>
+    <div class="shell">
+      <button id="toggle" aria-expanded="false" aria-controls="panel"><em>&gt;_</em> Terminal</button>
+      <div id="panel" hidden>
+        <pre role="status" id="output"></pre>
+        <div id="shortcuts">
+          <button>help</button><button>ls</button><button>fastfetch</button><button>cd lab</button><button>theme list</button><button>clear</button>
+        </div>
+      </div>
+      <form id="prompt" hidden>
+        <label for="cmd">parker<span id="cwd"></span>$</label>
+        <input id="cmd" maxlength="120" placeholder="Type help for commands" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Portfolio command">
+        <button type="submit">Run</button>
+      </form>
+      <button id="focus">/ focus</button>
+    </div>
+  </aside>
+</body>
+</html>

@@ -129,7 +129,7 @@
       <div>
         <details open name="lab"><summary>Compute</summary>
           <p>Two Xeon E5-2680 v2 processors give me 20 cores and 40 threads. I doubled the memory from 64 to 128 GB of ECC RAM so I could run more VMs at once.</p>
-          <a href="../blog/#memory">Tracking down a memory error</a>
+          <a href="../blog/memory/">Tracking down a memory error</a>
         </details>
         <details name="lab"><summary>Network</summary>
           <p>Linux bridges act as virtual switches. An OPNsense VM routes the practice lab. Two more networks separate the scoring infrastructure from the machines competitors work on.</p>
@@ -144,14 +144,19 @@
       <h2>What runs on the server</h2>
       <h3>Linux practice lab</h3>
       <p>I use Ansible from one control VM to test hardening changes across twelve Linux guests. Running the same change on Ubuntu, Debian, Rocky Linux and Alpine helps me catch assumptions about package names and default services.</p>
-      <a href="../blog/#rebuild">How I build and reset the 13 VMs</a>
+      <a href="../blog/rebuild/">How I build and reset the 13 VMs</a>
       <h3>Blue-team scoring range</h3>
       <p>For competition-style tryouts, I set up scenarios where players restore services and see how their changes affect the score. Snapshots let each group start with the same problems.</p>
       <h3>Browser consoles</h3>
       <p>I built a portal so players can open their assigned VM desktops in a browser. Single sign-on and group permissions determine which consoles each person sees.</p>
     </section>
     <section id="flask"><h2>Web application security lab</h2><p>I built Python and Flask applications with authentication, session handling and logging for attack-and-defend practice. I tested and debugged them across isolated VMs.</p></section>
-    <section><h2>Lab notes</h2><a class="row" href="../blog/segmentation/"><strong>Network segmentation</strong><span>A worked example with two virtual networks</span></a></section>
+    <section>
+      <h2>Lab notes</h2>
+      <a class="row" href="../blog/segmentation/"><strong>Network segmentation</strong><span>A two-network Proxmox example</span></a>
+      <a class="row" href="../blog/rebuild/"><strong>Rebuilding 13 VMs</strong><span>Cloud images, cloud-init and snapshots</span></a>
+      <a class="row" href="../blog/memory/"><strong>One loose DIMM</strong><span>Diagnosing an ECC warning after a RAM upgrade</span></a>
+    </section>
   </main>
   <footer>© Parker McEachern · 2026 <a href="../contact/">ping me</a></footer>
   <aside id="terminal" aria-label="Site terminal" hidden>

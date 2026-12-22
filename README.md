@@ -10,7 +10,7 @@ Live at **https://parkermceachern.dev**. Plain HTML/CSS/JS, no build step, hoste
 | `/` | Interactive server drawing, projects and fastfetch |
 | `/lab/` | Conceptual Proxmox layers and Flask lab |
 | `/projects/racing-sim-rig/` | Simulator and stewardship |
-| `/experience/` | Cybersecurity activities + work history |
+| `/experience/` | Professional work history |
 | `/resume/` | Inline PDF.js resume viewer + `wget resume.pdf` download |
 | `/blog/` | Lab notes including `/blog/segmentation/` |
 | `/contact/` | GitHub, LinkedIn, email |

@@ -19,9 +19,9 @@ Personal website of **Parker McEachern** — cybersecurity-focused CS student at
 - `/` — workstation: server illustration, projects, fastfetch
 - `/lab/` — conceptual layer explorer and Flask lab. Keep the inline illustration in sync with the homepage.
 - `/projects/racing-sim-rig/` — racing and stewardship
-- `/experience/` — cyber activities + work history (from resume)
+- `/experience/` — professional work history only
 - `/resume/` — download and inline **PDF.js** viewer (`pdf-view.js`, locally hosted pdfjs-dist@4.10.38)
-- `/blog/` — lab notes, including a segmentation example
+- `/blog/` — lab notes index. Give each post its own directory and update the links in `/lab/` and terminal routes in `public/script.js`.
 - `/contact/` — GitHub (psmmastap), LinkedIn, email
 - `/resources/` — literal grep-style search and category filters
 - `/404.html` — terminal "command not found" page (echoes requested path)
