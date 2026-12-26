@@ -4,4 +4,4 @@ Parker's site borrows the type hierarchy and line drawings of a hardware manual 
 
 Use self-hosted Plex Sans Condensed for headlines, Plex Sans for body text, and JetBrains Mono for commands and annotations. Graphite is the default; Tokyo Night and Gruvbox switch the same semantic colors. Warm commands and green directory names contrast against a flat dark background. Prefer ruled sections to tiles.
 
-Keep the diagram illustrative, never a live console. Opening the lab zooms the drawing and each layer has an equivalent keyboard-accessible disclosure. Respect reduced motion. Below 781px collapse the terminal into an opt-in drawer.
+Keep the diagram illustrative, never a live console. Opening the lab carries the drawing across with a native view transition, and blog titles travel into their posts the same way. Nothing else moves between pages. In the lab, each layer has an equivalent keyboard-accessible disclosure. Respect reduced motion. Below 781px collapse the terminal into an opt-in drawer.

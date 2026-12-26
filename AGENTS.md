@@ -38,6 +38,7 @@ Personal website of **Parker McEachern** — cybersecurity-focused CS student at
 - Do **not** move assets back to repo root — `wrangler dev` watching the root caused an infinite reload loop; `public/` fixed it.
 - `.assetsignore` in `public/` exists as belt-and-suspenders; root `.git`/secrets must never be deployable (an early deploy once leaked `.git/` — fixed).
 - Never commit secrets/API tokens. Anything committed is permanently public (repo is public).
+- Page transitions are native cross-document view transitions (`@view-transition` in `style.css`, `pairUp` in `script.js`). New pages need `blocking="render"` on the `script.js` tag so the theme and transition names are set before first paint.
 - Local preview: `npx wrangler dev` (port 8787), NOT a static file server — wrangler exercises the real 404/trailing-slash behavior.
 - Campus DNS (tntech.edu) negative-caches new DNS records up to 30 min; "site not resolving" right after adding domains is usually that, not a deploy problem.
 

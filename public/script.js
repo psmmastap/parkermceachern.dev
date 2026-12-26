@@ -23,15 +23,34 @@ $("#menu").onclick = event => {
 };
 if ($("#missing")) $("#missing").textContent = location.pathname.slice(0, 160);
 const layers = all(".lab details");
-for (const link of all(".zoom")) link.onclick = event => {
-  if (event.ctrlKey || event.metaKey || event.altKey || event.shiftKey ||
-      matchMedia("(prefers-reduced-motion: reduce)").matches ||
-      $(".figure").getBoundingClientRect().bottom < 0) return;
-  event.preventDefault();
-  $(".figure").classList.add("entering");
-  setTimeout(() => location.assign("/lab/"), 320);
-};
-window.addEventListener("pageshow", () => $(".figure")?.classList.remove("entering"));
+
+// Page transitions: the server drawing and the chosen blog title travel between pages.
+// Only what is on screen takes part, so nothing flies in from outside the window.
+function pairUp(other) {
+  const visible = node => {
+    const box = node.getBoundingClientRect();
+    return box.bottom > 0 && box.top < innerHeight;
+  };
+  for (const node of all(".rack")) node.style.viewTransitionName = visible(node) ? "server" : "none";
+  for (const node of all("h1:has(+article)")) node.style.viewTransitionName = visible(node) ? "title" : "none";
+  for (const row of all('.row[href*="/"]')) {
+    const match = row.pathname.startsWith("/blog/") && row.href === other;
+    row.firstElementChild.style.viewTransitionName = match && visible(row) ? "title" : "none";
+  }
+}
+// The no-referrer policy hides the previous URL from the browser's API, so leave a note for the next page.
+window.addEventListener("pageswap", event => {
+  if (!event.viewTransition) return;
+  try { sessionStorage.setItem("from", location.origin + location.pathname); } catch {}
+  pairUp(event.activation?.entry?.url);
+});
+window.addEventListener("pagereveal", event => {
+  if (!event.viewTransition) return;
+  let from;
+  try { from = sessionStorage.getItem("from"); } catch {}
+  pairUp(from);
+});
+
 all(".lab .unit").reverse().forEach((unit, index) => {
   unit.onclick = () => {
     layers[index].open = true;

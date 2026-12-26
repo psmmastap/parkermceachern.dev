@@ -6,7 +6,7 @@
   --bg:#111210; --plate:#1c1e1a; --ink:#eeeade; --dim:#b1b3a8;
   --line:#393b34; --gold:#efbb72; --sage:#abd1aa;
   --mono:Jet,monospace;
-  scrollbar-color:var(--dim) var(--bg);
+  scrollbar-color:var(--dim) var(--bg);scrollbar-gutter:stable;
   scroll-padding:2rem 0 6rem;
 }
 :root[data-theme="tokyo-night"] {
@@ -59,7 +59,6 @@ p {max-width:66ch;color:var(--dim)}
 .figure b,strong {font-weight:400}
 .rack {width:100%;display:block;color:var(--dim);font-family:var(--mono)}
 .lid {pointer-events:none}
-.figure.entering {overflow:clip}
 .figure:hover .rack {color:var(--ink)}
 .unit {transition:color .18s}
 .js .lab .unit {cursor:pointer}
@@ -74,7 +73,7 @@ section:not(.hero) {border-top:1px solid var(--line);padding:2.5rem 0 3.5rem}
 section h2 {margin-top:0}
 #projects h2,#about h2,#results h2 {font:1.25rem var(--mono)}
 .row {display:grid;grid-template-columns: minmax(17rem,38%) 1fr auto;align-items:center;gap:1rem;padding:1.25rem 0;border-top:1px solid var(--line);color:var(--dim)}
-.row strong {font:1rem var(--mono)}
+.row strong {font:1rem var(--mono);justify-self:start}
 .row:after {content:"";width:.7rem;height:.7rem;border-top:2px solid;border-right:2px solid;transform:rotate(45deg);margin-right:6px}
 .row:hover strong,.row:hover {color:var(--gold)}
 .fetch {display:flex;gap:2.5rem;margin:2rem 0;align-items:center}
@@ -114,10 +113,12 @@ main pre {background:var(--plate);padding:1.25rem;overflow:auto}
 #toggle,#prompt button {display:none}
 #focus {color:var(--dim)}
 @media(prefers-reduced-motion:no-preference) {
-  .entering .rack {animation:zoom-in .32s ease-in forwards}
-  @keyframes zoom-in {to {transform:scale(1.45);opacity:0}}
-  .lab .rack {animation:inspect .7s cubic-bezier(.2,.8,.2,1)}
-  @keyframes inspect {from {transform:scale(.7)}}
+  @view-transition {navigation:auto}
+  h1:has(+article) {width:fit-content}
+  ::view-transition {pointer-events:none}
+  ::view-transition-old(root),::view-transition-new(root) {animation-duration:.18s}
+  ::view-transition-group(server),::view-transition-group(title) {animation-duration:.4s;animation-timing-function:cubic-bezier(.2,.8,.2,1)}
+  ::view-transition-old(title),::view-transition-new(title) {animation-duration:.2s}
   .lab :is(.unit,.lid) {transition:translate .4s cubic-bezier(.2,.8,.2,1),color .2s}
   .lab:has(details:first-child[open]) :is(.u2,.lid) {translate:0 -13px}
   .lab:has(details:nth-child(2)[open]) .u1 {translate:-18px 0}
