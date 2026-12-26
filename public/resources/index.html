@@ -25,17 +25,19 @@
     </nav>
     <select id="theme" aria-label="Color theme"><option value="graphite">Graphite</option><option value="tokyo-night">Tokyo Night</option><option value="gruvbox">Gruvbox</option></select>
   </header>
-  <main id="main">
+  <main id="main" class="resources">
     <h1>Resources</h1>
-    <form class="search" action="./"><label for="q">$ grep -ri</label><input type="search" name="q" id="q" maxlength="100" placeholder="Tools, topics or URLs" aria-label="Search resources"><button>Search</button></form>
+    <div class="directory">
+    <div class="filters" role="group" aria-label="Filter resources by topic"><button class="active">all</button></div>
+    <div>
+    <form class="search" action="./"><label for="q">$ grep -ri</label><input type="search" name="q" id="q" maxlength="100" placeholder="Tool, topic or URL" aria-label="Search resources"><button>Search</button></form>
     <p id="matches" role="status"></p>
-    <div class="filters" aria-label="Filter resources by topic"><button class="active">all</button></div>
     <div id="results">
     <section id="offensive"><h2>offensive/</h2>
       <a class="row" href="https://pwn.college/"><strong>pwn.college</strong><span>Start with Linux Luminarium, then work through computing fundamentals and CTF challenges.</span></a>
-      <a class="row" href="https://overthewire.org"><strong>overthewire</strong><span>wargames (Bandit, Natas) for linux and web fundamentals</span></a>
-      <a class="row" href="https://portswigger.net/web-security"><strong>portswigger-academy</strong><span>free web exploitation labs (XSS, SQLi, SSRF)</span></a>
-      <a class="row" href="https://picoctf.org"><strong>picoctf</strong><span>beginner-friendly CTF challenges</span></a>
+      <a class="row" href="https://overthewire.org"><strong>overthewire</strong><span>Wargames (Bandit, Natas) for Linux and web fundamentals.</span></a>
+      <a class="row" href="https://portswigger.net/web-security"><strong>portswigger-academy</strong><span>Free web exploitation labs (XSS, SQLi, SSRF).</span></a>
+      <a class="row" href="https://picoctf.org"><strong>picoctf</strong><span>Beginner-friendly CTF challenges.</span></a>
       <a class="row" href="https://www.hackthebox.com"><strong>hackthebox</strong><span>Guided security courses and purpose-built lab machines.</span></a>
       <a class="row" href="https://tryhackme.com"><strong>tryhackme</strong><span>Guided offensive and defensive rooms with browser-based labs.</span></a>
     </section>
@@ -76,9 +78,9 @@
       <a class="row" href="https://flask.palletsprojects.com/en/stable/web-security/"><strong>flask-security</strong><span>Python-specific guidance on secure cookies, request limits and security headers.</span></a>
     </section>
 <section id="defensive"><h2>defensive/</h2>
-      <a class="row" href="https://letsdefend.io"><strong>letsdefend</strong><span>SOC analyst simulations and alert triage</span></a>
-      <a class="row" href="https://cyberdefenders.org"><strong>cyberdefenders</strong><span>blue team labs and dfir challenges</span></a>
-      <a class="row" href="https://blueteamlabs.online"><strong>btlo</strong><span>defensive security investigation scenarios</span></a>
+      <a class="row" href="https://letsdefend.io"><strong>letsdefend</strong><span>SOC analyst simulations and alert triage.</span></a>
+      <a class="row" href="https://cyberdefenders.org"><strong>cyberdefenders</strong><span>Blue team labs and DFIR challenges.</span></a>
+      <a class="row" href="https://blueteamlabs.online"><strong>btlo</strong><span>Defensive security investigation scenarios.</span></a>
       <a class="row" href="https://www.splunk.com/en_us/training.html"><strong>splunk-training</strong><span>Learn SPL and investigate logs in a SIEM.</span></a>
       <a class="row" href="https://learn.microsoft.com/en-us/azure/sentinel/"><strong>microsoft-sentinel</strong><span>Connect log sources, investigate incidents and manage SIEM analytics rules.</span></a>
       <a class="row" href="https://learn.microsoft.com/en-us/kusto/query/"><strong>kql-reference</strong><span>Microsoft Kusto Query Language syntax and worked query examples.</span></a>
@@ -181,18 +183,20 @@
       <a class="row" href="https://www.usenix.org/conferences"><strong>usenix</strong><span>Open research papers and recorded talks on security and systems engineering.</span></a>
     </section>
 <section id="omarchy"><h2>omarchy/</h2>
-      <a class="row" href="https://omarchy.org"><strong>omarchy</strong><span>the Arch + Hyprland setup I run</span></a>
-      <a class="row" href="https://wiki.archlinux.org"><strong>arch-wiki</strong><span>the reference for everything Arch</span></a>
-      <a class="row" href="https://wiki.hyprland.org"><strong>hyprland-wiki</strong><span>window manager config and tweaks</span></a>
-      <a class="row" href="https://devhints.io/bash"><strong>bash</strong><span>bash scripting reference</span></a>
+      <a class="row" href="https://omarchy.org"><strong>omarchy</strong><span>The Arch + Hyprland setup I run.</span></a>
+      <a class="row" href="https://wiki.archlinux.org"><strong>arch-wiki</strong><span>The reference for everything Arch.</span></a>
+      <a class="row" href="https://wiki.hyprland.org"><strong>hyprland-wiki</strong><span>Window manager config and tweaks.</span></a>
+      <a class="row" href="https://devhints.io/bash"><strong>bash</strong><span>Bash scripting reference.</span></a>
     </section>
 <section id="ai"><h2>ai/</h2>
-      <a class="row" href="https://huggingface.co"><strong>huggingface</strong><span>machine learning models and datasets</span></a>
-      <a class="row" href="https://openai.com"><strong>openai</strong><span>AI research and development</span></a>
-      <a class="row" href="https://hermes-agent.nousresearch.com/"><strong>hermes</strong><span>AI-powered tools and services</span></a>
-      <a class="row" href="https://opencode.ai/"><strong>opencode</strong><span>open-source code and development tools</span></a>
+      <a class="row" href="https://huggingface.co"><strong>huggingface</strong><span>Machine learning models and datasets.</span></a>
+      <a class="row" href="https://openai.com"><strong>openai</strong><span>AI research and development.</span></a>
+      <a class="row" href="https://hermes-agent.nousresearch.com/"><strong>hermes</strong><span>AI-powered tools and services.</span></a>
+      <a class="row" href="https://opencode.ai/"><strong>opencode</strong><span>Open-source code and development tools.</span></a>
     </section>
 </div>
+    </div>
+    </div>
   </main>
   <footer>© Parker McEachern · 2026 <a href="../contact/">ping me</a></footer>
   <aside id="terminal" aria-label="Site terminal" hidden>

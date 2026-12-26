@@ -159,3 +159,30 @@ main pre {background:var(--plate);padding:1.25rem;overflow:auto}
   #prompt label:after {content:"$";font-size:1rem}
   .shell {min-height:48px}
 }
+/* Resources only: compact rows, with search and topics kept in view */
+.resources {--bar:56px;--label:14rem;padding:2.5rem 0 3rem;font-size:1rem}
+.resources h1 {font-size:clamp(2.25rem,4vw,3rem);line-height:1.1;letter-spacing:-.015em;margin-bottom:1rem}
+.directory {display:grid;grid-template-columns:9rem minmax(0,1fr);gap:3rem}
+.resources :is(.filters,.search button) {font-size:.875rem}
+.resources .filters {position:sticky;top:0;align-self:start;flex-flow:column;align-items:flex-start;gap:0;max-height:calc(100dvh - var(--bar));overflow:auto;margin:0;padding:.75rem 0}
+.resources .filters button {font-size:.875rem;padding:.2rem 0}
+.resources .search {position:sticky;top:0;z-index:2;background:var(--bg);margin:0;padding:.5rem 0}
+#matches {margin:.75rem 0;font:.875rem/1.6 var(--mono)}
+.resources #results h2 {font:1.125rem/1.5 var(--mono);letter-spacing:0;margin-bottom:1rem}
+.resources #results section {padding:1.75rem 0 .75rem}
+.resources #results section:first-child {border-top:0;padding-top:.5rem}
+.resources .row {grid-template-columns:var(--label) minmax(0,1fr);padding:.5rem 0}
+.resources .row:after {content:none}
+@media(max-width:1100px) {
+  .resources {--label:12.5rem}
+  .directory {grid-template-columns:7rem minmax(0,1fr);gap:1.75rem}
+}
+@media(max-width:780px) {
+  .resources {padding:1.75rem 0 2.5rem}
+  .directory {grid-template-columns:minmax(0,1fr);gap:0}
+  .resources .filters {position:static;flex-flow:row wrap;gap:0 1.1rem;max-height:none;padding:0 0 .5rem}
+  .resources .filters button {padding:.4rem 0}
+  .resources .search {flex-wrap:nowrap}
+  .resources .search label {width:auto;font-size:.875rem}
+  .resources .row {grid-template-columns:minmax(0,1fr);gap:.1rem}
+}

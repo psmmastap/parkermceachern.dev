@@ -108,7 +108,7 @@ function filter() {
     }
   }
   for (const section of directories) section.hidden = !section.querySelector(".row:not([hidden])");
-  $("#matches").textContent = count ? `${count} matching resource${count === 1 ? "" : "s"}` : "No matches. Try another term or select all directories.";
+  $("#matches").textContent = count ? `${count} resource${count === 1 ? "" : "s"}` : "No matches. Try another term or select all directories.";
   const url = new URL(location.href);
   for (const [key, value] of [["q", search.value], ["group", group === "all" ? "" : group]]) {
     if (value) url.searchParams.set(key, value);
@@ -130,6 +130,7 @@ if (search) {
 for (const button of all(".filters button")) button.onclick = () => {
   group = button.textContent;
   filter();
+  if ($(".directory").getBoundingClientRect().top < 0) $(".directory").scrollIntoView();
 };
 filter();
 
